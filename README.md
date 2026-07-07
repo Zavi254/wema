@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MamaCircle
 
-## Getting Started
+Fertility and pregnancy peer support community platform for African diaspora women globally.
 
-First, run the development server:
+Private repository — internal project, not open source.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Framework**: Next.js 16 (App Router), TypeScript strict mode
+- **UI**: Tailwind CSS 4, shadcn/ui ("base-nova" style, zinc base, Lucide icons)
+- **Data fetching**: TanStack React Query
+- **Charts**: Recharts
+- **Error tracking**: Sentry
+- **Analytics**: PostHog
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Auth, database, real-time chat, video, and storage are planned but not yet installed as of Sprint 1.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Prerequisites
 
-## Learn More
+- Node.js 24+
+- npm (this project does not use yarn/pnpm/bun)
 
-To learn more about Next.js, take a look at the following resources:
+## Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone the repo and install dependencies:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   git clone git@github.com:Zavi254/mamacircle.git
+   cd mamacircle
+   npm install
+   ```
 
-## Deploy on Vercel
+2. Copy the environment variable template and fill in real values:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   See `.env.example` for what each variable is for and which Sprint introduces it. Most are not needed yet — as of Sprint 1, only the PostHog variables are required for the app to run with analytics enabled.
+
+3. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build locally |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier — writes formatting fixes in place |
+| `npx tsc --noEmit` | Type check without emitting output |
+
+## Development Workflow
+
+- Feature work and anything touching application code goes through a branch → PR → CI (GitHub Actions: lint → typecheck → build) → merge. Docs-only changes can go straight to `main`.
+- Vercel deploys a preview URL on every PR and redeploys production on merge to `main`.
+
+## Deployment
+
+- **Frontend**: Vercel, connected to this repo
+- **Database, Auth, Storage, Real-time, Video**: not yet set up. Dev environment runs on free-tier services; DigitalOcean is the launch target.
