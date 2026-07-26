@@ -9,6 +9,10 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // Migrate needs a direct (non-pooled) connection — PgBouncer's transaction
+    // pooler hangs on the DDL/advisory-lock operations migrations perform.
+    // The running app still connects via the pooled DATABASE_URL, through the
+    // separate PrismaPg adapter instantiated directly in src/lib/db.ts.
+    url: process.env['DIRECT_URL'],
   },
 });
