@@ -25,11 +25,18 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
       - name: Type check
         run: npx tsc --noEmit
 
-      # NOTE: once Sprint 2 adds Prisma, `next build` will need DATABASE_URL
-      # (and any other build-time env vars) available here, e.g. via
-      # `env:` referencing repo secrets. Not required yet.
       - name: Build
         run: npm run build
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
