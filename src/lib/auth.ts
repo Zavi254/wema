@@ -1,4 +1,5 @@
 import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { db } from '@/lib/db';
@@ -27,4 +28,14 @@ export async function getCurrentUser() {
   });
 
   return session?.user ?? null;
+}
+
+export async function requireAuth() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect('/sign-in');
+  }
+
+  return user;
 }
