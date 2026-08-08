@@ -37,6 +37,7 @@ export const auth = betterAuth({
         html: `<p>Welcome to MamaCircle! Click the link below to verify your email:</p><p><a href="${url}">${url}</a></p>`,
       });
     },
+    sendOnSignIn: true,
   },
   socialProviders: {
     google: {
