@@ -24,6 +24,7 @@ model User {
   bio               String?
   pregnancyStage    String? // trying_naturally | fertility_treatment | trimester1 | trimester2 | trimester3 | postpartum | supporter
   dueDate           DateTime?
+  treatmentType     String? // IVF | IUI | other — only meaningful when pregnancyStage = fertility_treatment
   location          String?
   interests         String[]
   role              String    @default("member") // member | admin | banned
