@@ -21,3 +21,30 @@ export const DUE_DATE_STAGES: readonly PregnancyStage[] = [
 ];
 
 export const BIO_MAX_LENGTH = 300;
+
+export const INTERESTS = [
+  'Solo TTC',
+  'IVF Journey',
+  'Two-Week Wait',
+  'High-Risk Pregnancy',
+  'Pregnancy & Baby Loss',
+  'First Pregnancy',
+  'Birth Prep & Stories',
+  'NICU Journey',
+  'Postpartum Recovery',
+  'Breastfeeding Support',
+  'Newborn Sleep',
+  'Supporting a Partner',
+  'Far From Family',
+  'Nutrition & Eating',
+  'Financial Planning',
+  'Healthcare Abroad',
+  'Relationships',
+  'Multiples Pregnancy',
+  'Mental Health',
+  'Secondary Infertility',
+] as const;
+
+export type Interest = (typeof INTERESTS)[number];
+
+export const MIN_INTERESTS = 3;

@@ -3,30 +3,11 @@
 import { useReducer } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import {
-  initialOnboardingState,
-  onboardingReducer,
-  type OnboardingFormState,
-  type OnboardingAction,
-} from './onboarding-state';
+import { initialOnboardingState, onboardingReducer } from './onboarding-state';
 import { StepOne } from './step-one';
 import { StepTwo } from './step-two';
-
-type StepProps = {
-  state: OnboardingFormState;
-  dispatch: React.Dispatch<OnboardingAction>;
-};
-
-function StepThree({ state }: StepProps) {
-  return (
-    <div>
-      <h2 className="text-lg font-semibold text-foreground">Step 3: Your interests</h2>
-      <p className="text-sm text-muted-foreground">
-        {state.interests.length} interest{state.interests.length === 1 ? '' : 's'} selected
-      </p>
-    </div>
-  );
-}
+import { StepThree } from './step-three';
+import { MIN_INTERESTS } from '@/lib/validators/profile';
 
 const STEP_COMPONENTS = { 1: StepOne, 2: StepTwo, 3: StepThree } as const;
 
@@ -43,7 +24,8 @@ export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
   const StepComponent = STEP_COMPONENTS[step];
   const canGoNext =
     (step !== 1 || state.name.trim().length > 0) &&
-    (step !== 2 || state.pregnancyStage !== null);
+    (step !== 2 || state.pregnancyStage !== null) &&
+    (step !== 3 || state.interests.length >= MIN_INTERESTS);
 
   function goToStep(nextStep: number) {
     router.push(`/onboarding?step=${nextStep}`);

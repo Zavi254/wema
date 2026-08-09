@@ -1,4 +1,9 @@
-import { DUE_DATE_STAGES, type PregnancyStage, type TreatmentType } from '@/lib/validators/profile';
+import {
+  DUE_DATE_STAGES,
+  type Interest,
+  type PregnancyStage,
+  type TreatmentType,
+} from '@/lib/validators/profile';
 
 export type OnboardingFormState = {
   name: string;
@@ -8,7 +13,7 @@ export type OnboardingFormState = {
   dueDate: string | null;
   treatmentType: TreatmentType | null;
   location: string;
-  interests: string[];
+  interests: Interest[];
 };
 
 export const initialOnboardingState: OnboardingFormState = {
@@ -30,7 +35,7 @@ export type OnboardingAction =
   | { type: 'SET_DUE_DATE'; dueDate: string | null }
   | { type: 'SET_TREATMENT_TYPE'; treatmentType: TreatmentType | null }
   | { type: 'SET_LOCATION'; location: string }
-  | { type: 'TOGGLE_INTEREST'; interest: string };
+  | { type: 'TOGGLE_INTEREST'; interest: Interest };
 
 export function onboardingReducer(
   state: OnboardingFormState,

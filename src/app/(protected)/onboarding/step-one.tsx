@@ -29,8 +29,8 @@ export function StepOne({ state, dispatch }: StepOneProps) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-h2 font-semibold text-foreground">
+      <div className="text-center">
+        <h1 className="text-xl font-semibold text-foreground">
           Let&apos;s set up your profile
         </h1>
         <p className="text-sm text-muted-foreground">

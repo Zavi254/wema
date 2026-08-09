@@ -60,8 +60,8 @@ export function StepTwo({ state, dispatch }: StepTwoProps) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-h2 font-semibold text-foreground">Where are you in your journey?</h1>
+      <div className="text-center">
+        <h1 className="text-xl font-semibold text-foreground">Where are you in your journey?</h1>
         <p className="text-sm text-muted-foreground">
           This helps us connect you with the right community. You can keep this
           private later if you&apos;d like — we&apos;ll never share it without
