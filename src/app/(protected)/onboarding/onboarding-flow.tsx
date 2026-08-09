@@ -10,22 +10,12 @@ import {
   type OnboardingAction,
 } from './onboarding-state';
 import { StepOne } from './step-one';
+import { StepTwo } from './step-two';
 
 type StepProps = {
   state: OnboardingFormState;
   dispatch: React.Dispatch<OnboardingAction>;
 };
-
-function StepTwo({ state }: StepProps) {
-  return (
-    <div>
-      <h2 className="text-lg font-semibold text-foreground">Step 2: Your journey</h2>
-      <p className="text-sm text-muted-foreground">
-        Stage: {state.pregnancyStage ?? '(not selected yet)'}
-      </p>
-    </div>
-  );
-}
 
 function StepThree({ state }: StepProps) {
   return (
@@ -51,14 +41,16 @@ export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
   const [state, dispatch] = useReducer(onboardingReducer, initialOnboardingState);
 
   const StepComponent = STEP_COMPONENTS[step];
-  const canGoNext = step !== 1 || state.name.trim().length > 0;
+  const canGoNext =
+    (step !== 1 || state.name.trim().length > 0) &&
+    (step !== 2 || state.pregnancyStage !== null);
 
   function goToStep(nextStep: number) {
     router.push(`/onboarding?step=${nextStep}`);
   }
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[560px] flex-col justify-center p-4">
+    <div className="mx-auto flex min-h-screen w-full max-w-[680px] flex-col justify-center p-4">
       <div className="rounded-xl border border-border bg-card p-8">
         <StepComponent state={state} dispatch={dispatch} />
 

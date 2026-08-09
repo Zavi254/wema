@@ -44,6 +44,7 @@
   --color-info: var(--info);
   --color-surface-raised: var(--surface-raised);
   --color-border-strong: var(--border-strong);
+  --color-primary-subtle: var(--accent);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -98,9 +99,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
