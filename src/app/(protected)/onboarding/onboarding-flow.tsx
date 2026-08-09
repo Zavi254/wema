@@ -7,6 +7,7 @@ import { initialOnboardingState, onboardingReducer } from './onboarding-state';
 import { StepOne } from './step-one';
 import { StepTwo } from './step-two';
 import { StepThree } from './step-three';
+import { ProgressBar } from './progress-bar';
 import { MIN_INTERESTS } from '@/lib/validators/profile';
 
 const STEP_COMPONENTS = { 1: StepOne, 2: StepTwo, 3: StepThree } as const;
@@ -33,6 +34,7 @@ export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-[680px] flex-col justify-center p-4">
+      <ProgressBar step={step} />
       <div className="rounded-xl border border-border bg-card p-8">
         <StepComponent state={state} dispatch={dispatch} />
 
