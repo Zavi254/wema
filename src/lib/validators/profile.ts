@@ -19,3 +19,5 @@ export const DUE_DATE_STAGES: readonly PregnancyStage[] = [
   'trimester2',
   'trimester3',
 ];
+
+export const BIO_MAX_LENGTH = 300;
