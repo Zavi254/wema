@@ -8,6 +8,9 @@ import { authClient } from '@/lib/auth-client';
 import { FieldError } from '@/components/field-error';
 import { useFieldErrors } from '@/hooks/use-field-errors';
 import { forgotPasswordSchema } from '@/lib/validators/auth';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -71,10 +74,10 @@ export default function ForgotPasswordPage() {
 
             <form onSubmit={handleSubmit} noValidate className="w-full space-y-6">
               <div className="space-y-1 text-left">
-                <label htmlFor="email" className="sr-only">
+                <Label htmlFor="email" className="sr-only">
                   Your email address
-                </label>
-                <input
+                </Label>
+                <Input
                   id="email"
                   type="email"
                   autoComplete="email"
@@ -84,18 +87,13 @@ export default function ForgotPasswordPage() {
                     setEmail(e.target.value);
                     clearField('email');
                   }}
-                  className="h-10 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
                 <FieldError message={errors.email} />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="flex h-10 w-full items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-[#B8395D] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
-              >
+              <Button type="submit" size="md" disabled={isSubmitting} className="w-full">
                 {isSubmitting ? 'Sending…' : 'Send reset link'}
-              </button>
+              </Button>
             </form>
           </>
         )}

@@ -10,6 +10,9 @@ import { GoogleIcon } from '@/components/google-icon';
 import { FieldError } from '@/components/field-error';
 import { useFieldErrors } from '@/hooks/use-field-errors';
 import { signInSchema } from '@/lib/validators/auth';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function SignInPage() {
   const router = useRouter();
@@ -67,16 +70,18 @@ export default function SignInPage() {
           </p>
         </div>
 
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="md"
           onClick={handleGoogleSignIn}
-          className="mb-6 flex h-10 w-full items-center justify-center gap-3 rounded-lg border border-border bg-card transition-colors hover:bg-muted"
+          className="mb-6 w-full gap-3 [&_svg]:size-5"
         >
           <GoogleIcon />
           <span className="text-sm font-medium text-muted-foreground">
             Continue with Google
           </span>
-        </button>
+        </Button>
 
         <div className="relative mb-6 flex w-full items-center justify-center">
           <div className="absolute inset-0 flex items-center">
@@ -87,10 +92,10 @@ export default function SignInPage() {
 
         <form onSubmit={handleSubmit} noValidate className="w-full space-y-6">
           <div className="space-y-1">
-            <label htmlFor="email" className="sr-only">
+            <Label htmlFor="email" className="sr-only">
               Your email address
-            </label>
-            <input
+            </Label>
+            <Input
               id="email"
               type="email"
               autoComplete="email"
@@ -100,17 +105,16 @@ export default function SignInPage() {
                 setEmail(e.target.value);
                 clearField('email');
               }}
-              className="h-10 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <FieldError message={errors.email} />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="password" className="sr-only">
+            <Label htmlFor="password" className="sr-only">
               Your password
-            </label>
+            </Label>
             <div className="relative">
-              <input
+              <Input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
@@ -120,7 +124,7 @@ export default function SignInPage() {
                   setPassword(e.target.value);
                   clearField('password');
                 }}
-                className="h-10 w-full rounded-lg border border-border bg-card px-4 pr-10 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="pr-10"
               />
               <button
                 type="button"
@@ -142,13 +146,9 @@ export default function SignInPage() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="flex h-10 w-full items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-[#B8395D] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
-          >
+          <Button type="submit" size="md" disabled={isSubmitting} className="w-full">
             {isSubmitting ? 'Signing in…' : 'Sign In'}
-          </button>
+          </Button>
         </form>
 
         <div className="mt-8 text-center">

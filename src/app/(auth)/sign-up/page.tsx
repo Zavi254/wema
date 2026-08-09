@@ -11,6 +11,9 @@ import { GoogleIcon } from '@/components/google-icon';
 import { FieldError } from '@/components/field-error';
 import { useFieldErrors } from '@/hooks/use-field-errors';
 import { signUpSchema } from '@/lib/validators/auth';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -70,16 +73,18 @@ export default function SignUpPage() {
           </p>
         </header>
 
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="md"
           onClick={handleGoogleSignUp}
-          className="mb-6 flex h-10 w-full items-center justify-center gap-3 rounded-lg border border-border bg-card transition-colors hover:bg-muted"
+          className="mb-6 w-full gap-3 [&_svg]:size-5"
         >
           <GoogleIcon />
           <span className="text-sm font-medium text-muted-foreground">
             Continue with Google
           </span>
-        </button>
+        </Button>
 
         <div className="relative mb-6 flex items-center justify-center">
           <div className="absolute inset-0 flex items-center">
@@ -90,13 +95,13 @@ export default function SignUpPage() {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
           <div className="space-y-1">
-            <label
+            <Label
               htmlFor="name"
               className="ml-1 text-xs font-semibold tracking-wide text-muted-foreground"
             >
               Name
-            </label>
-            <input
+            </Label>
+            <Input
               id="name"
               type="text"
               autoComplete="name"
@@ -105,19 +110,18 @@ export default function SignUpPage() {
                 setName(e.target.value);
                 clearField('name');
               }}
-              className="h-10 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <FieldError message={errors.name} />
           </div>
 
           <div className="space-y-1">
-            <label
+            <Label
               htmlFor="email"
               className="ml-1 text-xs font-semibold tracking-wide text-muted-foreground"
             >
               Email Address
-            </label>
-            <input
+            </Label>
+            <Input
               id="email"
               type="email"
               autoComplete="email"
@@ -127,20 +131,19 @@ export default function SignUpPage() {
                 setEmail(e.target.value);
                 clearField('email');
               }}
-              className="h-10 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <FieldError message={errors.email} />
           </div>
 
           <div className="space-y-1">
-            <label
+            <Label
               htmlFor="password"
               className="ml-1 text-xs font-semibold tracking-wide text-muted-foreground"
             >
               Password
-            </label>
+            </Label>
             <div className="relative">
-              <input
+              <Input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
@@ -150,7 +153,7 @@ export default function SignUpPage() {
                   setPassword(e.target.value);
                   clearField('password');
                 }}
-                className="h-10 w-full rounded-lg border border-border bg-card px-4 pr-10 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="pr-10"
               />
               <button
                 type="button"
@@ -169,13 +172,13 @@ export default function SignUpPage() {
           </div>
 
           <div className="space-y-1">
-            <label
+            <Label
               htmlFor="confirmPassword"
               className="ml-1 text-xs font-semibold tracking-wide text-muted-foreground"
             >
               Confirm Password
-            </label>
-            <input
+            </Label>
+            <Input
               id="confirmPassword"
               type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
@@ -185,18 +188,13 @@ export default function SignUpPage() {
                 setConfirmPassword(e.target.value);
                 clearField('confirmPassword');
               }}
-              className="h-10 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <FieldError message={errors.confirmPassword} />
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-[#B8395D] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
-          >
+          <Button type="submit" size="lg" disabled={isSubmitting} className="mt-2 w-full gap-2">
             {isSubmitting ? 'Creating account…' : 'Create Account'}
-          </button>
+          </Button>
         </form>
 
         <footer className="mt-8 space-y-4">

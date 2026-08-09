@@ -9,6 +9,9 @@ import { authClient } from '@/lib/auth-client';
 import { FieldError } from '@/components/field-error';
 import { useFieldErrors } from '@/hooks/use-field-errors';
 import { resetPasswordSchema } from '@/lib/validators/auth';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 function ResetPasswordContent() {
   const router = useRouter();
@@ -85,11 +88,11 @@ function ResetPasswordContent() {
 
           <form onSubmit={handleSubmit} noValidate className="w-full space-y-4 text-left">
             <div className="space-y-1">
-              <label htmlFor="password" className="sr-only">
+              <Label htmlFor="password" className="sr-only">
                 New password
-              </label>
+              </Label>
               <div className="relative">
-                <input
+                <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
@@ -99,7 +102,7 @@ function ResetPasswordContent() {
                     setPassword(e.target.value);
                     clearField('password');
                   }}
-                  className="h-10 w-full rounded-lg border border-border bg-card px-4 pr-10 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="pr-10"
                 />
                 <button
                   type="button"
@@ -118,10 +121,10 @@ function ResetPasswordContent() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="confirmPassword" className="sr-only">
+              <Label htmlFor="confirmPassword" className="sr-only">
                 Confirm new password
-              </label>
-              <input
+              </Label>
+              <Input
                 id="confirmPassword"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
@@ -131,18 +134,13 @@ function ResetPasswordContent() {
                   setConfirmPassword(e.target.value);
                   clearField('confirmPassword');
                 }}
-                className="h-10 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
               <FieldError message={errors.confirmPassword} />
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="mt-2 flex h-10 w-full items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-[#B8395D] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
-            >
+            <Button type="submit" size="md" disabled={isSubmitting} className="mt-2 w-full">
               {isSubmitting ? 'Resetting…' : 'Reset password'}
-            </button>
+            </Button>
           </form>
         </>
       )}

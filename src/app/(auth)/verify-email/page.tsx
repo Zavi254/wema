@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Mail } from 'lucide-react';
 import { toast } from 'sonner';
 import { authClient } from '@/lib/auth-client';
+import { Button } from '@/components/ui/button';
 
 const RESEND_COOLDOWN_SECONDS = 60;
 
@@ -65,18 +66,20 @@ function VerifyEmailContent() {
       </p>
 
       <div className="mb-6 w-full space-y-1.5">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="md"
           onClick={handleResend}
           disabled={!email || cooldown > 0 || isSending}
-          className="flex h-10 w-full items-center justify-center rounded-lg border border-border bg-card text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50"
+          className="w-full"
         >
           {cooldown > 0
             ? `Resend available in ${cooldown}s`
             : isSending
               ? 'Sending…'
               : 'Resend verification email'}
-        </button>
+        </Button>
         <p className="text-xs text-muted-foreground">You can resend once every minute</p>
       </div>
 
