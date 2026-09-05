@@ -21,12 +21,9 @@ export async function completeOnboarding(input: unknown) {
   const data = parsed.data;
 
   if (data.avatarUrl !== null) {
-    const avatarHost = new URL(data.avatarUrl).hostname;
-    const cdnHost = new URL(process.env.DO_SPACES_CDN_URL!).hostname;
-    const expectedPathPrefix = `${AVATAR_PATH_PREFIX}${user.id}/`;
-    const avatarPath = new URL(data.avatarUrl).pathname.replace(/^\//, '');
+    const expectedPrefix = `${process.env.DO_SPACES_CDN_URL}/${AVATAR_PATH_PREFIX}${user.id}/`;
 
-    if (avatarHost !== cdnHost || !avatarPath.startsWith(expectedPathPrefix)) {
+    if (!data.avatarUrl.startsWith(expectedPrefix)) {
       return { error: 'Invalid avatar URL' };
     }
   }
