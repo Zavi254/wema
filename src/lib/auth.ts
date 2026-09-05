@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { betterAuth } from 'better-auth';
@@ -49,13 +50,17 @@ export const auth = betterAuth({
   baseURL: process.env.NEXT_PUBLIC_APP_URL,
 });
 
-export async function getCurrentUser() {
+// Wrapped in React's cache() so multiple calls within the same request
+// (e.g. requireAuth() in a page plus a separate call in a layout) share
+// one session lookup instead of each hitting the DB — per-request only,
+// never leaks across requests/users.
+export const getCurrentUser = cache(async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
 
   return session?.user ?? null;
-}
+});
 
 export async function requireAuth() {
   const user = await getCurrentUser();
