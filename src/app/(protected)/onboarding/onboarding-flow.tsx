@@ -1,7 +1,8 @@
 'use client';
 
-import { useReducer } from 'react';
+import { useReducer, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { initialOnboardingState, onboardingReducer } from './onboarding-state';
 import { StepOne } from './step-one';
@@ -9,6 +10,7 @@ import { StepTwo } from './step-two';
 import { StepThree } from './step-three';
 import { ProgressBar } from './progress-bar';
 import { MIN_INTERESTS } from '@/lib/validators/profile';
+import { completeOnboarding } from '@/server/actions/profile';
 
 const STEP_COMPONENTS = { 1: StepOne, 2: StepTwo, 3: StepThree } as const;
 
@@ -21,6 +23,7 @@ const STEP_COMPONENTS = { 1: StepOne, 2: StepTwo, 3: StepThree } as const;
 export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
   const router = useRouter();
   const [state, dispatch] = useReducer(onboardingReducer, initialOnboardingState);
+  const [isSubmitting, startTransition] = useTransition();
 
   const StepComponent = STEP_COMPONENTS[step];
   const canGoNext =
@@ -30,6 +33,22 @@ export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
 
   function goToStep(nextStep: number) {
     router.push(`/onboarding?step=${nextStep}`);
+  }
+
+  function handleFinish() {
+    startTransition(async () => {
+      const result = await completeOnboarding(state);
+      if (result?.error) {
+        if (result.error === 'already_onboarded') {
+          toast.error("Looks like you've already completed onboarding.");
+          router.push('/community');
+          return;
+        }
+        toast.error('Something went wrong — please check your answers and try again.');
+      }
+      // On success, completeOnboarding() redirects server-side — no client
+      // navigation needed here.
+    });
   }
 
   return (
@@ -51,10 +70,10 @@ export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
           <Button
             type="button"
             size="md"
-            onClick={() => goToStep(step + 1)}
-            disabled={step === 3 || !canGoNext}
+            onClick={step === 3 ? handleFinish : () => goToStep(step + 1)}
+            disabled={!canGoNext || isSubmitting}
           >
-            {step === 3 ? 'Finish (coming soon)' : 'Next'}
+            {step === 3 ? (isSubmitting ? 'Finishing…' : 'Finish') : 'Next'}
           </Button>
         </div>
       </div>

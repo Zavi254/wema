@@ -1,3 +1,6 @@
+import { z } from 'zod';
+import { nameSchema } from '@/lib/validators/auth';
+
 export const PREGNANCY_STAGES = [
   'trying_naturally',
   'fertility_treatment',
@@ -48,3 +51,78 @@ export const INTERESTS = [
 export type Interest = (typeof INTERESTS)[number];
 
 export const MIN_INTERESTS = 3;
+
+// Server-generated key prefix from /src/app/api/upload/signed-url/route.ts
+// (`avatars/${user.id}/${uuid}.ext`) — used to verify a submitted avatarUrl
+// actually belongs to the caller, not just that it's a well-formed URL.
+export const AVATAR_PATH_PREFIX = 'avatars/';
+
+const MS_PER_DAY = 86_400_000;
+const DUE_DATE_MIN_MS = 15 * MS_PER_DAY; // 2 weeks in the past + 1 day of timezone slack
+const DUE_DATE_MAX_MS = (40 * 7 + 1) * MS_PER_DAY; // 40 weeks out + 1 day of timezone slack
+
+export const completeOnboardingSchema = z
+  .object({
+    name: nameSchema.max(100),
+    bio: z.string().trim().max(BIO_MAX_LENGTH),
+    avatarUrl: z.url().nullable(),
+    pregnancyStage: z.enum(PREGNANCY_STAGES),
+    dueDate: z.iso.date().nullable(),
+    treatmentType: z.enum(TREATMENT_TYPES).nullable(),
+    location: z.string().trim().max(200),
+    interests: z
+      .array(z.enum(INTERESTS))
+      .min(MIN_INTERESTS)
+      .max(INTERESTS.length)
+      .refine((arr) => new Set(arr).size === arr.length, {
+        error: 'Duplicate interests are not allowed',
+      }),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    const needsDueDate = DUE_DATE_STAGES.includes(data.pregnancyStage);
+    if (needsDueDate && data.dueDate === null) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['dueDate'],
+        message: 'dueDate is required for this stage',
+      });
+    }
+    if (!needsDueDate && data.dueDate !== null) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['dueDate'],
+        message: 'dueDate must not be set for this stage',
+      });
+    }
+
+    const needsTreatment = data.pregnancyStage === 'fertility_treatment';
+    if (needsTreatment && data.treatmentType === null) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['treatmentType'],
+        message: 'treatmentType is required for this stage',
+      });
+    }
+    if (!needsTreatment && data.treatmentType !== null) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['treatmentType'],
+        message: 'treatmentType must not be set for this stage',
+      });
+    }
+
+    if (data.dueDate !== null) {
+      const due = new Date(`${data.dueDate}T00:00:00Z`).getTime();
+      const now = Date.now();
+      if (due < now - DUE_DATE_MIN_MS || due > now + DUE_DATE_MAX_MS) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['dueDate'],
+          message: 'dueDate is outside a plausible range',
+        });
+      }
+    }
+  });
+
+export type CompleteOnboardingInput = z.infer<typeof completeOnboardingSchema>;
