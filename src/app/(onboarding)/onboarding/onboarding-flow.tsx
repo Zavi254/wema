@@ -4,10 +4,13 @@ import { useReducer, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { initialOnboardingState, onboardingReducer } from './onboarding-state';
-import { StepOne } from './step-one';
-import { StepTwo } from './step-two';
-import { StepThree } from './step-three';
+import {
+  initialOnboardingState,
+  onboardingReducer,
+} from '@/components/profile-form/onboarding-state';
+import { StepOne } from '@/components/profile-form/step-one';
+import { StepTwo } from '@/components/profile-form/step-two';
+import { StepThree } from '@/components/profile-form/step-three';
 import { ProgressBar } from './progress-bar';
 import { MIN_INTERESTS } from '@/lib/validators/profile';
 import { completeOnboarding } from '@/server/actions/profile';

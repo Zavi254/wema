@@ -6,21 +6,26 @@ import type { OnboardingFormState, OnboardingAction } from './onboarding-state';
 type StepThreeProps = {
   state: OnboardingFormState;
   dispatch: React.Dispatch<OnboardingAction>;
+  sectionHeading?: boolean;
 };
 
-export function StepThree({ state, dispatch }: StepThreeProps) {
+export function StepThree({ state, dispatch, sectionHeading = false }: StepThreeProps) {
   const selectedCount = state.interests.length;
   const remaining = MIN_INTERESTS - selectedCount;
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-xl font-semibold text-foreground">What interests you?</h1>
-        <p className="text-sm text-muted-foreground">
-          Pick a few topics — we&apos;ll use these to connect you with the right
-          conversations and circles.
-        </p>
-      </div>
+      {sectionHeading ? (
+        <h2 className="text-lg font-semibold text-foreground">Interests</h2>
+      ) : (
+        <div className="text-center">
+          <h1 className="text-xl font-semibold text-foreground">What interests you?</h1>
+          <p className="text-sm text-muted-foreground">
+            Pick a few topics — we&apos;ll use these to connect you with the
+            right conversations and circles.
+          </p>
+        </div>
+      )}
 
       <div role="group" aria-label="Interests" className="flex flex-wrap gap-2">
         {INTERESTS.map((interest) => {

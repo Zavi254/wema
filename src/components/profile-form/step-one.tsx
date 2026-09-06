@@ -13,9 +13,10 @@ import type { OnboardingFormState, OnboardingAction } from './onboarding-state';
 type StepOneProps = {
   state: OnboardingFormState;
   dispatch: React.Dispatch<OnboardingAction>;
+  sectionHeading?: boolean;
 };
 
-export function StepOne({ state, dispatch }: StepOneProps) {
+export function StepOne({ state, dispatch, sectionHeading = false }: StepOneProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { status, upload } = useAvatarUpload((publicUrl) => {
     dispatch({ type: 'SET_AVATAR_URL', avatarUrl: publicUrl });
@@ -29,14 +30,18 @@ export function StepOne({ state, dispatch }: StepOneProps) {
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-xl font-semibold text-foreground">
-          Let&apos;s set up your profile
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Tell the community a bit about yourself
-        </p>
-      </div>
+      {sectionHeading ? (
+        <h2 className="text-lg font-semibold text-foreground">Profile</h2>
+      ) : (
+        <div className="text-center">
+          <h1 className="text-xl font-semibold text-foreground">
+            Let&apos;s set up your profile
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Tell the community a bit about yourself
+          </p>
+        </div>
+      )}
 
       <div className="flex flex-col items-center">
         <button
@@ -78,6 +83,15 @@ export function StepOne({ state, dispatch }: StepOneProps) {
         ) : (
           <span className="mt-2 text-xs text-muted-foreground">JPG, PNG, or WEBP — max 4MB</span>
         )}
+        {state.avatarUrl && status.kind !== 'uploading' ? (
+          <button
+            type="button"
+            onClick={() => dispatch({ type: 'SET_AVATAR_URL', avatarUrl: null })}
+            className="mt-2 text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          >
+            Remove photo
+          </button>
+        ) : null}
       </div>
 
       <div className="space-y-1">

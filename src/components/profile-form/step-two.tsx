@@ -22,6 +22,7 @@ import type { OnboardingFormState, OnboardingAction } from './onboarding-state';
 type StepTwoProps = {
   state: OnboardingFormState;
   dispatch: React.Dispatch<OnboardingAction>;
+  sectionHeading?: boolean;
 };
 
 const STAGE_CARDS: readonly {
@@ -52,7 +53,7 @@ const STAGE_CARDS: readonly {
 const MIN_DUE_DATE = format(addWeeks(new Date(), -2), 'yyyy-MM-dd');
 const MAX_DUE_DATE = format(addWeeks(new Date(), 40), 'yyyy-MM-dd');
 
-export function StepTwo({ state, dispatch }: StepTwoProps) {
+export function StepTwo({ state, dispatch, sectionHeading = false }: StepTwoProps) {
   const showDueDate = state.pregnancyStage
     ? DUE_DATE_STAGES.includes(state.pregnancyStage)
     : false;
@@ -60,14 +61,20 @@ export function StepTwo({ state, dispatch }: StepTwoProps) {
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-xl font-semibold text-foreground">Where are you in your journey?</h1>
-        <p className="text-sm text-muted-foreground">
-          This helps us connect you with the right community. You can keep this
-          private later if you&apos;d like — we&apos;ll never share it without
-          your say.
-        </p>
-      </div>
+      {sectionHeading ? (
+        <h2 className="text-lg font-semibold text-foreground">Your Journey</h2>
+      ) : (
+        <div className="text-center">
+          <h1 className="text-xl font-semibold text-foreground">
+            Where are you in your journey?
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            This helps us connect you with the right community. You can keep
+            this private later if you&apos;d like — we&apos;ll never share it
+            without your say.
+          </p>
+        </div>
+      )}
 
       <div role="radiogroup" aria-label="Journey stage" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {STAGE_CARDS.map((card) => {

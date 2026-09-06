@@ -1,5 +1,10 @@
 import { db } from '@/lib/db';
-import { PREGNANCY_STAGES, type Interest, type PregnancyStage } from '@/lib/validators/profile';
+import {
+  PREGNANCY_STAGES,
+  type Interest,
+  type PregnancyStage,
+  type TreatmentType,
+} from '@/lib/validators/profile';
 
 export type FullProfile = {
   id: string;
@@ -29,6 +34,54 @@ export type ProfileForViewer =
 
 function isPregnancyStage(value: string | null): value is PregnancyStage {
   return value !== null && (PREGNANCY_STAGES as readonly string[]).includes(value);
+}
+
+export type OwnProfileForEdit = {
+  name: string;
+  bio: string;
+  avatarUrl: string | null;
+  pregnancyStage: PregnancyStage | null;
+  dueDate: string | null;
+  treatmentType: TreatmentType | null;
+  location: string;
+  interests: Interest[];
+};
+
+/**
+ * Deliberately separate from getProfileForViewer(), which is scoped to
+ * VIEWING (privacy-branching, never exposes treatmentType). This query is
+ * only ever called with the authenticated user's own id — /profile/edit
+ * needs strictly more data than any viewer (including the owner's own
+ * viewer-view) is shown, so it doesn't belong on that shared function.
+ */
+export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileForEdit | null> {
+  const row = await db.user.findUnique({
+    where: { id: userId },
+    select: {
+      name: true,
+      bio: true,
+      image: true,
+      pregnancyStage: true,
+      dueDate: true,
+      treatmentType: true,
+      location: true,
+      interests: true,
+      isDeleted: true,
+    },
+  });
+
+  if (!row || row.isDeleted) return null;
+
+  return {
+    name: row.name,
+    bio: row.bio ?? '',
+    avatarUrl: row.image,
+    pregnancyStage: isPregnancyStage(row.pregnancyStage) ? row.pregnancyStage : null,
+    dueDate: row.dueDate ? row.dueDate.toISOString().slice(0, 10) : null,
+    treatmentType: row.treatmentType as TreatmentType | null,
+    location: row.location ?? '',
+    interests: row.interests as Interest[],
+  };
 }
 
 /**

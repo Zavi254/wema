@@ -126,3 +126,12 @@ export const completeOnboardingSchema = z
   });
 
 export type CompleteOnboardingInput = z.infer<typeof completeOnboardingSchema>;
+
+// Same schema, reused for editing an already-onboarded profile (S3-12) —
+// every conditional-field rule (dueDate/treatmentType tied to
+// pregnancyStage) applies identically to an edit as it does to first-time
+// completion, so this is a named alias, not a copy, per the acceptance
+// criteria's "reuse the schema, don't duplicate."
+export const profileFormSchema = completeOnboardingSchema;
+
+export type ProfileFormInput = CompleteOnboardingInput;
