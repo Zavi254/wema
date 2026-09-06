@@ -8,6 +8,7 @@ import { db } from '@/lib/db';
 import {
   completeOnboardingSchema,
   profileFormSchema,
+  updatePrivacySchema,
   AVATAR_PATH_PREFIX,
 } from '@/lib/validators/profile';
 
@@ -65,6 +66,15 @@ export async function completeOnboarding(input: unknown) {
   redirect('/community');
 }
 
+// Distinct from completeOnboarding(): that action's `image` write is
+// conditional (`...(data.avatarUrl !== null && { image: data.avatarUrl })`)
+// specifically to avoid wiping a Google OAuth user's existing picture when
+// they skip the upload step during first-time onboarding. Here, a null
+// avatarUrl means something different — the user already had a photo and
+// explicitly clicked "Remove photo" (see profile-form/step-one.tsx) — so
+// the write must be unconditional or removal could never actually persist.
+// Verified live: upload → save → persists; remove → save → reverts to the
+// initials fallback, not the old photo.
 export async function updateProfile(input: unknown) {
   const user = await getCurrentUser();
   if (!user) {
@@ -99,4 +109,29 @@ export async function updateProfile(input: unknown) {
 
   revalidatePath(`/profile/${user.id}`);
   redirect(`/profile/${user.id}`);
+}
+
+// Saves independently of updateProfile() (S3-13) — a privacy toggle that
+// only persists when the whole edit form's other validation also passes
+// (name filled, stage selected, 3+ interests) would be a real trust bug
+// for an audience often using this flag to conceal pregnancy/fertility
+// status. No redirect — the toggle stays on /profile/edit after saving.
+export async function updatePrivacy(input: unknown) {
+  const user = await getCurrentUser();
+  if (!user) {
+    return { error: 'Unauthorized' };
+  }
+
+  const parsed = updatePrivacySchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: treeifyError(parsed.error) };
+  }
+
+  await db.user.update({
+    where: { id: user.id },
+    data: { isPrivate: parsed.data.isPrivate },
+  });
+
+  revalidatePath(`/profile/${user.id}`);
+  return { data: { isPrivate: parsed.data.isPrivate } };
 }

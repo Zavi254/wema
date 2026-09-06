@@ -45,6 +45,7 @@ export type OwnProfileForEdit = {
   treatmentType: TreatmentType | null;
   location: string;
   interests: Interest[];
+  isPrivate: boolean;
 };
 
 /**
@@ -66,6 +67,7 @@ export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileFo
       treatmentType: true,
       location: true,
       interests: true,
+      isPrivate: true,
       isDeleted: true,
     },
   });
@@ -81,6 +83,7 @@ export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileFo
     treatmentType: row.treatmentType as TreatmentType | null,
     location: row.location ?? '',
     interests: row.interests as Interest[],
+    isPrivate: row.isPrivate,
   };
 }
 

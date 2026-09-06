@@ -135,3 +135,7 @@ export type CompleteOnboardingInput = z.infer<typeof completeOnboardingSchema>;
 export const profileFormSchema = completeOnboardingSchema;
 
 export type ProfileFormInput = CompleteOnboardingInput;
+
+export const updatePrivacySchema = z.object({ isPrivate: z.boolean() }).strict();
+
+export type UpdatePrivacyInput = z.infer<typeof updatePrivacySchema>;

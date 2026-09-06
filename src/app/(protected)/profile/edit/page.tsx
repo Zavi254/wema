@@ -23,6 +23,7 @@ export default async function ProfileEditPage() {
         location: profile.location,
         interests: profile.interests,
       }}
+      initialIsPrivate={profile.isPrivate}
     />
   );
 }
