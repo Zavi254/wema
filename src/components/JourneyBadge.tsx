@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import type { PregnancyStage } from '@/lib/validators/profile';
 
 const BADGE_STYLES: Record<PregnancyStage, { bg: string; text: string; border: string }> = {
@@ -20,12 +21,21 @@ const BADGE_LABELS: Record<PregnancyStage, string> = {
   supporter: 'Supporter',
 };
 
-export function JourneyBadge({ pregnancyStage }: { pregnancyStage: PregnancyStage }) {
+export function JourneyBadge({
+  pregnancyStage,
+  className,
+}: {
+  pregnancyStage: PregnancyStage;
+  className?: string;
+}) {
   const style = BADGE_STYLES[pregnancyStage];
 
   return (
     <span
-      className="inline-flex items-center rounded-[20px] border px-2.5 py-0.5 text-xs font-semibold"
+      className={cn(
+        'inline-flex items-center rounded-[20px] border px-2.5 py-0.5 text-xs font-semibold',
+        className,
+      )}
       style={{
         backgroundColor: style.bg,
         color: style.text,

@@ -1,65 +1,156 @@
-import Image from 'next/image';
+import Link from 'next/link';
+import { buttonVariants } from '@/components/ui/button';
+import { JourneyBadge } from '@/components/JourneyBadge';
+import { HeroVisual } from '@/components/landing/hero-visual';
+import { AvatarStack } from '@/components/landing/avatar-stack';
+import { FeatureGrid } from '@/components/landing/feature-grid';
+import { HowItWorks } from '@/components/landing/how-it-works';
+import { PREGNANCY_STAGES } from '@/lib/validators/profile';
 
+// Server Component — only the 3 landing islands (hero visual entrance,
+// feature-grid stagger, how-it-works connector) are 'use client'. Keeping
+// this shell server-rendered matters specifically here: this is the one
+// page reachable by anyone, unauthenticated, and will carry the highest
+// raw traffic of any route in the app (per senior-consultant review,
+// S3-11b) — the badge strip, CTA, and footer below ship as static HTML,
+// not client JS.
+//
+// Note: this project's globals.css (Tailwind v4 CSS-first config) defines
+// NO custom spacing scale — no `lg`/`xl`/`4xl` spacing tokens exist here,
+// unlike PRD.md's folder-structure doc or Stitch's per-export
+// `tailwind.config` blocks, which invent their own. Using plain numeric
+// Tailwind spacing (p-4, gap-8, py-16, etc.) throughout, same fix already
+// applied to text-h2/bg-primary-subtle in earlier sprints.
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{' '}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{' '}
-            or the{' '}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{' '}
-            center.
+    <div className="flex flex-col">
+      {/* Top nav */}
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4">
+          <span className="text-xl font-bold text-primary">MamaCircle</span>
+          <div className="flex items-center gap-3">
+            <Link href="/sign-in" className={buttonVariants({ variant: 'ghost', size: 'md' })}>
+              Log in
+            </Link>
+            <Link href="/sign-up" className={buttonVariants({ size: 'md' })}>
+              Join Now
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-muted py-16">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
+          <div className="space-y-6">
+            <h1 className="text-4xl font-bold leading-tight text-foreground">
+              Your circle of support through every stage
+            </h1>
+            <p className="max-w-[520px] text-lg text-muted-foreground">
+              Connect with women who understand your journey. Share experiences, join live video
+              support circles, and never feel alone.
+            </p>
+            <div className="flex flex-col gap-3 pt-3 sm:flex-row">
+              <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
+                Join MamaCircle
+              </Link>
+              <Link
+                href="/sign-in"
+                className={buttonVariants({ variant: 'outline', size: 'lg' })}
+              >
+                Explore Community
+              </Link>
+            </div>
+            <div className="pt-4">
+              <AvatarStack />
+            </div>
+          </div>
+          <HeroVisual />
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="bg-card py-16">
+        <div className="mx-auto max-w-[1280px] px-4">
+          <h2 className="mb-12 text-center text-3xl font-bold text-foreground">
+            Everything you need on your journey
+          </h2>
+          <FeatureGrid />
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-muted py-16">
+        <div className="mx-auto max-w-[1280px] px-4">
+          <h2 className="mb-16 text-center text-3xl font-bold text-foreground">
+            Getting started is simple
+          </h2>
+          <HowItWorks />
+        </div>
+      </section>
+
+      {/* Journey stages strip */}
+      <section className="bg-muted py-12">
+        <div className="mx-auto max-w-[1280px] px-4">
+          <h2 className="mb-4 text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            A community for every stage
+          </h2>
+          <div className="flex flex-wrap justify-center gap-3">
+            {PREGNANCY_STAGES.map((stage) => (
+              <JourneyBadge key={stage} pregnancyStage={stage} className="px-4 py-1.5 text-sm" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="border-y border-secondary bg-secondary/10 py-16">
+        <div className="mx-auto max-w-[1280px] px-4 text-center">
+          <h2 className="mb-4 text-3xl font-bold text-foreground">
+            Ready to find your circle?
+          </h2>
+          <p className="mx-auto mb-6 max-w-2xl text-lg text-muted-foreground">
+            Join a safe space built for authentic connections and real support. Start your
+            journey with MamaCircle today.
           </p>
+          <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
+            Join Now Free
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-muted py-16">
+        <div className="mx-auto max-w-[1280px] px-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div>
+              <span className="text-xl font-bold text-primary">MamaCircle</span>
+              <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+                A safe space for your journey. Connecting women through pregnancy, fertility, and
+                beyond.
+              </p>
+            </div>
+            <div className="flex flex-col justify-between gap-4 md:items-end">
+              <div className="flex flex-wrap gap-4">
+                {/* /guidelines (S10-01) and /privacy (PROJECT-MANAGER.md
+                    backlog: "Terms of Service + Privacy Policy pages")
+                    don't exist yet — linking to either would be a dead
+                    404 on this page's very first launch. Placeholder
+                    text instead of a broken link until those ship. */}
+                <span className="text-sm text-muted-foreground/60">
+                  Community Guidelines (coming soon)
+                </span>
+                <span className="text-sm text-muted-foreground/60">
+                  Privacy Policy (coming soon)
+                </span>
+              </div>
+              <span className="text-sm italic text-secondary-foreground">
+                Built with love for women everywhere
+              </span>
+            </div>
+          </div>
         </div>
-      </main>
+      </footer>
     </div>
   );
 }
