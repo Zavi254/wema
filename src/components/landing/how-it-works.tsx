@@ -1,22 +1,31 @@
 'use client';
 
 import { motion, useReducedMotion, type Variants } from 'motion/react';
+import { UserCircle, Compass, Video } from 'lucide-react';
 
+// Same tinted-card treatment as FeatureGrid, reusing the Post Category
+// palette — turns 3 identical coral circles into visually distinct steps.
 const STEPS = [
   {
-    number: 1,
+    icon: UserCircle,
     title: 'Create your profile',
     description: 'Set your journey stage and interests so we can personalize your experience.',
+    bg: '#EEF2FF',
+    iconColor: '#6366F1',
   },
   {
-    number: 2,
+    icon: Compass,
     title: 'Browse & connect',
     description: 'Find posts, members, and circles relevant to your stage and questions.',
+    bg: '#FDF2F8',
+    iconColor: '#EC4899',
   },
   {
-    number: 3,
+    icon: Video,
     title: 'Join a circle',
     description: 'Hop into a live video support session with women who truly understand.',
+    bg: '#F0FDFA',
+    iconColor: '#14B8A6',
   },
 ];
 
@@ -56,17 +65,18 @@ export function HowItWorks() {
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
       />
 
-      {STEPS.map((step) => (
+      {STEPS.map(({ icon: Icon, title, description, bg, iconColor }) => (
         <motion.div
-          key={step.number}
+          key={title}
           variants={shouldReduceMotion ? undefined : stepVariants}
-          className="relative z-10 flex flex-1 flex-col items-center text-center"
+          className="relative z-10 flex flex-1 flex-col items-center rounded-xl border border-border p-6 text-center"
+          style={{ backgroundColor: bg }}
         >
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
-            {step.number}
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white">
+            <Icon className="h-7 w-7" style={{ color: iconColor }} strokeWidth={1.75} />
           </div>
-          <h3 className="mb-2 text-base font-semibold text-foreground">{step.title}</h3>
-          <p className="max-w-[280px] text-sm text-muted-foreground">{step.description}</p>
+          <h3 className="mb-2 text-base font-semibold text-foreground">{title}</h3>
+          <p className="max-w-[280px] text-sm text-muted-foreground">{description}</p>
         </motion.div>
       ))}
     </motion.div>
