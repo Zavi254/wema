@@ -38,7 +38,7 @@ export default function SignUpPage() {
 
     setIsSubmitting(true);
 
-    const { error } = await signUp.email({ name, email, password });
+    const { error } = await signUp.email({ name, email, password, callbackURL: '/community' });
 
     if (error) {
       setIsSubmitting(false);
