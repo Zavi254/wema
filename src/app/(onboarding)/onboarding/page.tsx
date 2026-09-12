@@ -1,4 +1,5 @@
 import { requireAuth } from '@/lib/auth';
+import { requireNotOnboarded } from '@/lib/onboarding-guard';
 import { OnboardingFlow } from './onboarding-flow';
 
 function clampStep(raw: string | undefined): 1 | 2 | 3 {
@@ -12,7 +13,8 @@ export default async function OnboardingPage({
 }: {
   searchParams: Promise<{ step?: string }>;
 }) {
-  await requireAuth();
+  const user = await requireAuth();
+  await requireNotOnboarded(user.id);
   const { step: rawStep } = await searchParams;
   const step = clampStep(rawStep);
 
