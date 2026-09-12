@@ -15,6 +15,7 @@ export default async function ProfileEditPage() {
     <ProfileEditForm
       initialState={{
         name: profile.name,
+        displayAlias: profile.displayAlias,
         bio: profile.bio,
         avatarUrl: profile.avatarUrl,
         pregnancyStage: profile.pregnancyStage,

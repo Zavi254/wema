@@ -45,6 +45,7 @@ export function ProfileEditForm({
 
   const canSave =
     state.name.trim().length > 0 &&
+    state.displayAlias.trim().length >= 3 &&
     state.pregnancyStage !== null &&
     state.interests.length >= MIN_INTERESTS;
 
@@ -86,8 +87,9 @@ export function ProfileEditForm({
         <div className="space-y-1">
           <Label htmlFor="isPrivate">Private profile</Label>
           <p className="max-w-md text-xs text-muted-foreground">
-            On: only your name, photo, and member-since date are visible to
-            others. Your journey details stay just yours to share.
+            On: only your display name, photo, and member-since date are
+            visible to others. Your journey details stay just yours to
+            share.
           </p>
         </div>
         <Switch

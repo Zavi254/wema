@@ -41,10 +41,10 @@ export default async function ProfilePage({
       <main className="mx-auto max-w-[680px] p-4">
         <div className="flex flex-col items-center gap-3 rounded-xl border border-border bg-card p-8 text-center">
           <Avatar className="h-24 w-24">
-            <AvatarImage src={profile.image ?? undefined} alt={profile.name} />
-            <AvatarFallback className="text-2xl">{initials(profile.name)}</AvatarFallback>
+            <AvatarImage src={profile.image ?? undefined} alt={profile.displayAlias} />
+            <AvatarFallback className="text-2xl">{initials(profile.displayAlias)}</AvatarFallback>
           </Avatar>
-          <h1 className="text-xl font-semibold text-foreground">{profile.name}</h1>
+          <h1 className="text-xl font-semibold text-foreground">{profile.displayAlias}</h1>
           <p className="text-xs text-muted-foreground">
             Member since {memberSince(profile.createdAt)}
           </p>
@@ -64,11 +64,11 @@ export default async function ProfilePage({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
             <Avatar className="h-24 w-24">
-              <AvatarImage src={profile.image ?? undefined} alt={profile.name} />
-              <AvatarFallback className="text-2xl">{initials(profile.name)}</AvatarFallback>
+              <AvatarImage src={profile.image ?? undefined} alt={profile.displayAlias} />
+              <AvatarFallback className="text-2xl">{initials(profile.displayAlias)}</AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="text-xl font-semibold text-foreground">{profile.name}</h1>
+              <h1 className="text-xl font-semibold text-foreground">{profile.displayAlias}</h1>
               <div className="mt-1">
                 <JourneyBadge pregnancyStage={profile.pregnancyStage} />
               </div>

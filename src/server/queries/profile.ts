@@ -8,7 +8,7 @@ import {
 
 export type FullProfile = {
   id: string;
-  name: string;
+  displayAlias: string;
   image: string | null;
   bio: string | null;
   pregnancyStage: PregnancyStage;
@@ -22,7 +22,7 @@ export type FullProfile = {
 
 export type LimitedProfile = {
   id: string;
-  name: string;
+  displayAlias: string;
   image: string | null;
   createdAt: Date;
 };
@@ -38,6 +38,7 @@ function isPregnancyStage(value: string | null): value is PregnancyStage {
 
 export type OwnProfileForEdit = {
   name: string;
+  displayAlias: string;
   bio: string;
   avatarUrl: string | null;
   pregnancyStage: PregnancyStage | null;
@@ -48,18 +49,12 @@ export type OwnProfileForEdit = {
   isPrivate: boolean;
 };
 
-/**
- * Deliberately separate from getProfileForViewer(), which is scoped to
- * VIEWING (privacy-branching, never exposes treatmentType). This query is
- * only ever called with the authenticated user's own id — /profile/edit
- * needs strictly more data than any viewer (including the owner's own
- * viewer-view) is shown, so it doesn't belong on that shared function.
- */
 export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileForEdit | null> {
   const row = await db.user.findUnique({
     where: { id: userId },
     select: {
       name: true,
+      displayAlias: true,
       bio: true,
       image: true,
       pregnancyStage: true,
@@ -76,6 +71,7 @@ export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileFo
 
   return {
     name: row.name,
+    displayAlias: row.displayAlias ?? '',
     bio: row.bio ?? '',
     avatarUrl: row.image,
     pregnancyStage: isPregnancyStage(row.pregnancyStage) ? row.pregnancyStage : null,
@@ -87,17 +83,6 @@ export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileFo
   };
 }
 
-/**
- * The single place `isPrivate` is interpreted anywhere in the codebase —
- * per DECISIONS.md's Sprint 3 board review. A limited view returns ONLY
- * name/image/createdAt, deliberately excluding pregnancyStage (no
- * JourneyBadge) — the concealed data is exactly what isPrivate exists to
- * protect, so showing a badge here would defeat the whole feature.
- *
- * Pure function of its arguments (no internal getCurrentUser() call) so
- * it stays reusable from /members (S5-08) and independently unit-testable
- * (S10-13) without ambient session coupling.
- */
 export async function getProfileForViewer(
   userId: string,
   viewerId: string | null,
@@ -106,7 +91,7 @@ export async function getProfileForViewer(
     where: { id: userId },
     select: {
       id: true,
-      name: true,
+      displayAlias: true,
       image: true,
       bio: true,
       pregnancyStage: true,
@@ -123,24 +108,20 @@ export async function getProfileForViewer(
   if (!row || row.isDeleted) return null;
 
   const isOwner = viewerId !== null && viewerId === row.id;
+  const displayAlias = row.displayAlias ?? 'Member';
 
   if (!isOwner && row.isPrivate) {
     return {
       view: 'limited',
       profile: {
         id: row.id,
-        name: row.name,
+        displayAlias,
         image: row.image,
         createdAt: row.createdAt,
       },
     };
   }
 
-  // A pregnancyStage that fails the enum check means either an incomplete
-  // profile or corrupted data (the column has no DB-level constraint —
-  // see docs/S3-06.md). Never fabricate a stage in either case: treat the
-  // profile as not viewable, same as missing/deleted, rather than
-  // guessing at a fact about someone's pregnancy/fertility status.
   if (!isPregnancyStage(row.pregnancyStage)) return null;
 
   return {
@@ -148,7 +129,7 @@ export async function getProfileForViewer(
     isOwner,
     profile: {
       id: row.id,
-      name: row.name,
+      displayAlias,
       image: row.image,
       bio: row.bio,
       pregnancyStage: row.pregnancyStage,

@@ -30,7 +30,8 @@ export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
 
   const StepComponent = STEP_COMPONENTS[step];
   const canGoNext =
-    (step !== 1 || state.name.trim().length > 0) &&
+    (step !== 1 ||
+      (state.name.trim().length > 0 && state.displayAlias.trim().length >= 3)) &&
     (step !== 2 || state.pregnancyStage !== null) &&
     (step !== 3 || state.interests.length >= MIN_INTERESTS);
 

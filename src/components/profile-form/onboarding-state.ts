@@ -7,6 +7,7 @@ import {
 
 export type OnboardingFormState = {
   name: string;
+  displayAlias: string;
   bio: string;
   avatarUrl: string | null;
   pregnancyStage: PregnancyStage | null;
@@ -18,6 +19,7 @@ export type OnboardingFormState = {
 
 export const initialOnboardingState: OnboardingFormState = {
   name: '',
+  displayAlias: '',
   bio: '',
   avatarUrl: null,
   pregnancyStage: null,
@@ -29,6 +31,7 @@ export const initialOnboardingState: OnboardingFormState = {
 
 export type OnboardingAction =
   | { type: 'SET_NAME'; name: string }
+  | { type: 'SET_DISPLAY_ALIAS'; displayAlias: string }
   | { type: 'SET_BIO'; bio: string }
   | { type: 'SET_AVATAR_URL'; avatarUrl: string | null }
   | { type: 'SET_STAGE'; pregnancyStage: PregnancyStage }
@@ -44,6 +47,8 @@ export function onboardingReducer(
   switch (action.type) {
     case 'SET_NAME':
       return { ...state, name: action.name };
+    case 'SET_DISPLAY_ALIAS':
+      return { ...state, displayAlias: action.displayAlias };
     case 'SET_BIO':
       return { ...state, bio: action.bio };
     case 'SET_AVATAR_URL':

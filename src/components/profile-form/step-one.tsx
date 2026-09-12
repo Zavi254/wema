@@ -106,6 +106,24 @@ export function StepOne({ state, dispatch, sectionHeading = false }: StepOneProp
       </div>
 
       <div className="space-y-1">
+        <Label htmlFor="displayAlias">Display name</Label>
+        <Input
+          id="displayAlias"
+          type="text"
+          placeholder="Amara from London"
+          value={state.displayAlias}
+          onChange={(e) =>
+            dispatch({ type: 'SET_DISPLAY_ALIAS', displayAlias: e.target.value })
+          }
+        />
+        <p className="text-xs text-muted-foreground">
+          This is how you&apos;ll appear on posts, comments, and your profile.
+          Pick something you&apos;ll recognize as you — you can always change
+          it later.
+        </p>
+      </div>
+
+      <div className="space-y-1">
         <Label htmlFor="bio">About you</Label>
         <Textarea
           id="bio"

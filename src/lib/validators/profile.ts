@@ -57,6 +57,33 @@ export const MIN_INTERESTS = 3;
 // actually belongs to the caller, not just that it's a well-formed URL.
 export const AVATAR_PATH_PREFIX = 'avatars/';
 
+const RESERVED_ALIASES = [
+  'admin',
+  'administrator',
+  'mamacircle',
+  'moderator',
+  'mod',
+  'support',
+  'team',
+  'official',
+  'help',
+  'staff',
+] as const;
+
+export const displayAliasSchema = z
+  .string()
+  .trim()
+  .min(3, 'Choose at least 3 characters')
+  .max(24, 'Keep it under 24 characters')
+  .regex(
+    /^[a-zA-Z0-9][a-zA-Z0-9 _-]*[a-zA-Z0-9]$/,
+    'Use only letters, numbers, spaces, - or _',
+  )
+  .refine(
+    (value) => !RESERVED_ALIASES.includes(value.toLowerCase().replace(/[\s_-]/g, '') as never),
+    { error: 'That name is reserved — please choose another' },
+  );
+
 const MS_PER_DAY = 86_400_000;
 const DUE_DATE_MIN_MS = 15 * MS_PER_DAY; // 2 weeks in the past + 1 day of timezone slack
 const DUE_DATE_MAX_MS = (40 * 7 + 1) * MS_PER_DAY; // 40 weeks out + 1 day of timezone slack
@@ -64,6 +91,7 @@ const DUE_DATE_MAX_MS = (40 * 7 + 1) * MS_PER_DAY; // 40 weeks out + 1 day of ti
 export const completeOnboardingSchema = z
   .object({
     name: nameSchema.max(100),
+    displayAlias: displayAliasSchema,
     bio: z.string().trim().max(BIO_MAX_LENGTH),
     avatarUrl: z.url().nullable(),
     pregnancyStage: z.enum(PREGNANCY_STAGES),
