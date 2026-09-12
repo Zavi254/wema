@@ -44,12 +44,11 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
           <div className="space-y-6">
             <h1 className="text-4xl font-bold leading-tight text-foreground">
-              No one nearby who gets it? We do.
+              Your circle of support through every stage
             </h1>
             <p className="max-w-[520px] text-lg text-muted-foreground">
-              Connect with women at your exact stage — trying, treatment, pregnancy,
-              postpartum — who understand what you&apos;re going through, even when family
-              and community aren&apos;t close enough to lean on.
+              Connect with women who understand your journey. Share experiences, join live video
+              support circles, and never feel alone.
             </p>
             <div className="flex flex-col gap-3 pt-3 sm:flex-row">
               <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
@@ -106,23 +105,17 @@ export default function Home() {
 
       {/* CTA */}
       <section className="border-y border-secondary bg-secondary/10 py-16">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2">
-          <div>
-            <h2 className="mb-4 text-3xl font-bold text-foreground">
-              You don&apos;t have to do this without support nearby.
-            </h2>
-            <p className="mb-6 max-w-lg text-lg text-muted-foreground">
-              MamaCircle is here for the calls you can&apos;t make at 2am and the questions
-              you&apos;re carrying alone. Join women who understand — free, and closer than
-              you think.
-            </p>
-            <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
-              Join Free Today
-            </Link>
-          </div>
-          <div className="flex justify-center lg:justify-end">
-            <AvatarStack size="lg" />
-          </div>
+        <div className="mx-auto max-w-[1280px] px-4 text-center">
+          <h2 className="mb-4 text-3xl font-bold text-foreground">
+            Ready to find your circle?
+          </h2>
+          <p className="mx-auto mb-6 max-w-2xl text-lg text-muted-foreground">
+            Join a safe space built for authentic connections and real support. Start your
+            journey with MamaCircle today.
+          </p>
+          <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
+            Join Now Free
+          </Link>
         </div>
       </section>
 

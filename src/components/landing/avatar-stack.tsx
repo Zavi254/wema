@@ -12,24 +12,21 @@ const AVATAR_FILES = [
   'avatar-5.jpg',
 ];
 
-export function AvatarStack({ size = 'md' }: { size?: 'md' | 'lg' }) {
-  const dimension = size === 'lg' ? 'h-16 w-16' : 'h-12 w-12';
-  const px = size === 'lg' ? '64px' : '48px';
-
+export function AvatarStack() {
   return (
     <div className="flex items-center gap-3">
       <div className="flex -space-x-3">
         {AVATAR_FILES.map((file, i) => (
           <div
             key={file}
-            className={`relative overflow-hidden rounded-full border-2 border-background ${dimension}`}
+            className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-background"
             style={{ zIndex: AVATAR_FILES.length - i }}
           >
             <Image
               src={`/images/landing/${file}`}
               alt=""
               fill
-              sizes={px}
+              sizes="48px"
               className="object-cover"
             />
           </div>

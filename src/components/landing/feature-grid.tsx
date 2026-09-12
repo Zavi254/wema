@@ -3,33 +3,23 @@
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { MessageCircle, Video, Users } from 'lucide-react';
 
-// Tints reuse the existing Post Category palette (UX-DESIGNER.md) — no
-// new colors introduced, just applied here instead of a shared bg-accent
-// circle, per UX review of the "flat/generic" feedback on this section.
 const FEATURES = [
   {
     icon: MessageCircle,
     title: 'Share Your Story',
     description:
-      "When there's no one in the room to talk to, there's always someone here. Ask the question you can't ask your mother-in-law. Say the thing you haven't said out loud yet.",
-    bg: '#EEF2FF',
-    iconColor: '#6366F1',
+      "Post questions, share experiences, and get advice from women who've been there.",
   },
   {
     icon: Video,
     title: 'Circle Sessions',
-    description:
-      'Real faces, real voices — even when your people are hours or an ocean away. Live video circles with women who are living exactly what you’re living, right now.',
-    bg: '#FDF2F8',
-    iconColor: '#EC4899',
+    description: 'Join live group video calls with women at your stage. Real faces, real support.',
   },
   {
     icon: Users,
     title: 'Find Your People',
     description:
-      "Find the friend you'd have made at a baby shower or a family dinner — if you had one nearby. Matched by stage, not by zip code.",
-    bg: '#F0FDFA',
-    iconColor: '#14B8A6',
+      'Get matched with women at similar stages who share your interests and experiences.',
   },
 ];
 
@@ -54,17 +44,16 @@ export function FeatureGrid() {
       whileInView={shouldReduceMotion ? undefined : 'visible'}
       viewport={{ once: true, amount: 0.3 }}
     >
-      {FEATURES.map(({ icon: Icon, title, description, bg, iconColor }) => (
+      {FEATURES.map(({ icon: Icon, title, description }) => (
         <motion.div
           key={title}
           variants={shouldReduceMotion ? undefined : cardVariants}
           whileHover={shouldReduceMotion ? undefined : { y: -4 }}
           transition={{ duration: 0.2 }}
-          className="flex flex-col items-center rounded-xl border border-border p-8 text-center"
-          style={{ backgroundColor: bg }}
+          className="flex flex-col items-center rounded-xl border border-border bg-card p-8 text-center"
         >
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white">
-            <Icon className="h-7 w-7" style={{ color: iconColor }} strokeWidth={1.75} />
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+            <Icon className="h-7 w-7 text-primary" strokeWidth={1.75} />
           </div>
           <h3 className="mb-3 text-xl font-semibold text-foreground">{title}</h3>
           <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
