@@ -115,19 +115,28 @@ export default function Home() {
 
       {/* CTA */}
       <section className="bg-background py-16">
-        <div className="mx-auto max-w-[1280px] px-4">
-          <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-12">
-            <div className="flex flex-col justify-center p-8 lg:col-span-6 md:p-12 lg:p-16">
+        <div className="mx-auto max-w-[960px] px-4">
+          <div className="overflow-hidden rounded-xl border border-border bg-card text-center">
+            <div className="relative h-[220px] w-full border-b border-border sm:h-[280px] md:h-[320px]">
+              <Image
+                src="/images/landing/feature-1.jpg"
+                alt="Two women laughing together, deep in conversation"
+                fill
+                sizes="(min-width: 960px) 960px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col items-center p-8 sm:p-12 md:p-14">
               <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Get connected
               </p>
-              <h2 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
+              <h2 className="mb-4 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl md:text-4xl">
                 Find peers who understand your journey today.
               </h2>
-              <p className="mb-8 max-w-[480px] text-base leading-relaxed text-muted-foreground">
+              <p className="mb-8 max-w-[560px] text-base leading-relaxed text-muted-foreground">
                 Free to join. Your real identity stays with you — always.
               </p>
-              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <div className="flex flex-col items-center gap-4 sm:flex-row">
                 <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
                   Create free account
                 </Link>
@@ -135,15 +144,6 @@ export default function Home() {
                   No credit card required
                 </span>
               </div>
-            </div>
-            <div className="relative min-h-[280px] border-t border-border lg:col-span-6 lg:min-h-full lg:border-l lg:border-t-0">
-              <Image
-                src="/images/landing/feature-1.jpg"
-                alt="Two women laughing together, deep in conversation"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
             </div>
           </div>
         </div>
