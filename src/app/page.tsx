@@ -1,26 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { buttonVariants } from '@/components/ui/button';
 import { JourneyBadge } from '@/components/JourneyBadge';
 import { HeroVisual } from '@/components/landing/hero-visual';
 import { AvatarStack } from '@/components/landing/avatar-stack';
-import { FeatureGrid } from '@/components/landing/feature-grid';
+import { FeatureRows } from '@/components/landing/feature-rows';
 import { HowItWorks } from '@/components/landing/how-it-works';
 import { PREGNANCY_STAGES } from '@/lib/validators/profile';
 
-// Server Component — only the 3 landing islands (hero visual entrance,
-// feature-grid stagger, how-it-works connector) are 'use client'. Keeping
-// this shell server-rendered matters specifically here: this is the one
-// page reachable by anyone, unauthenticated, and will carry the highest
-// raw traffic of any route in the app (per senior-consultant review,
-// S3-11b) — the badge strip, CTA, and footer below ship as static HTML,
-// not client JS.
-//
-// Note: this project's globals.css (Tailwind v4 CSS-first config) defines
-// NO custom spacing scale — no `lg`/`xl`/`4xl` spacing tokens exist here,
-// unlike PRD.md's folder-structure doc or Stitch's per-export
-// `tailwind.config` blocks, which invent their own. Using plain numeric
-// Tailwind spacing (p-4, gap-8, py-16, etc.) throughout, same fix already
-// applied to text-h2/bg-primary-subtle in earlier sprints.
 export default function Home() {
   return (
     <div className="flex flex-col">
@@ -33,32 +20,37 @@ export default function Home() {
               Log in
             </Link>
             <Link href="/sign-up" className={buttonVariants({ size: 'md' })}>
-              Join Now
+              Get started
             </Link>
           </div>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="bg-muted py-16">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
+      <section className="border-b border-border bg-background py-16">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2">
           <div className="space-y-6">
-            <h1 className="text-4xl font-bold leading-tight text-foreground">
-              Your circle of support through every stage
+            <div className="inline-flex w-fit items-center gap-2 rounded border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              Private peer circles now live
+            </div>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground">
+              Real peer support when you need it most.
             </h1>
-            <p className="max-w-[520px] text-lg text-muted-foreground">
-              Connect with women who understand your journey. Share experiences, join live video
-              support circles, and never feel alone.
+            <p className="max-w-[520px] text-lg leading-relaxed text-muted-foreground">
+              Join under a name that&apos;s yours to choose. Connect with women at your
+              exact stage — you&apos;re always in control of what you share, and with
+              whom.
             </p>
             <div className="flex flex-col gap-3 pt-3 sm:flex-row">
               <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
-                Join MamaCircle
+                Find your circle
               </Link>
               <Link
                 href="/sign-in"
                 className={buttonVariants({ variant: 'outline', size: 'lg' })}
               >
-                Explore Community
+                Explore the platform
               </Link>
             </div>
             <div className="pt-4">
@@ -70,27 +62,45 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section className="bg-card py-16">
+      <section className="border-b border-border bg-muted py-16">
         <div className="mx-auto max-w-[1280px] px-4">
-          <h2 className="mb-12 text-center text-3xl font-bold text-foreground">
-            Everything you need on your journey
-          </h2>
-          <FeatureGrid />
+          <div className="mb-12 max-w-[640px]">
+            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Capabilities
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground">
+              Built for clarity at every stage.
+            </h2>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Structured spaces and stage-matched circles designed to remove
+              isolation — not another feed to scroll.
+            </p>
+          </div>
+          <FeatureRows />
         </div>
       </section>
 
       {/* How it works */}
-      <section className="bg-muted py-16">
+      <section className="border-b border-border bg-background py-16">
         <div className="mx-auto max-w-[1280px] px-4">
-          <h2 className="mb-16 text-center text-3xl font-bold text-foreground">
-            Getting started is simple
-          </h2>
+          <div className="mb-12 max-w-[640px]">
+            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Workflow
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground">
+              How it works.
+            </h2>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Three simple steps to find women who understand exactly where you
+              are.
+            </p>
+          </div>
           <HowItWorks />
         </div>
       </section>
 
       {/* Journey stages strip */}
-      <section className="bg-muted py-12">
+      <section className="border-b border-border bg-muted py-12">
         <div className="mx-auto max-w-[1280px] px-4">
           <h2 className="mb-4 text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             A community for every stage
@@ -104,18 +114,38 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="border-y border-secondary bg-secondary/10 py-16">
-        <div className="mx-auto max-w-[1280px] px-4 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-foreground">
-            Ready to find your circle?
-          </h2>
-          <p className="mx-auto mb-6 max-w-2xl text-lg text-muted-foreground">
-            Join a safe space built for authentic connections and real support. Start your
-            journey with MamaCircle today.
-          </p>
-          <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
-            Join Now Free
-          </Link>
+      <section className="bg-background py-16">
+        <div className="mx-auto max-w-[1280px] px-4">
+          <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-12">
+            <div className="flex flex-col justify-center p-8 lg:col-span-6 md:p-12 lg:p-16">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Get connected
+              </p>
+              <h2 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
+                Find peers who understand your journey today.
+              </h2>
+              <p className="mb-8 max-w-[480px] text-base leading-relaxed text-muted-foreground">
+                Free to join. Your real identity stays with you — always.
+              </p>
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <Link href="/sign-up" className={buttonVariants({ size: 'lg' })}>
+                  Create free account
+                </Link>
+                <span className="text-xs text-muted-foreground">
+                  No credit card required
+                </span>
+              </div>
+            </div>
+            <div className="relative min-h-[280px] border-t border-border lg:col-span-6 lg:min-h-full lg:border-l lg:border-t-0">
+              <Image
+                src="/images/landing/feature-1.jpg"
+                alt="Two women laughing together, deep in conversation"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 

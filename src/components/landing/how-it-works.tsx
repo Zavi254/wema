@@ -4,21 +4,24 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 
 const STEPS = [
   {
-    number: 1,
-    title: 'Create your profile',
-    description: 'Set your journey stage and interests so we can personalize your experience.',
+    number: '01',
+    label: 'Step One',
+    title: 'Share where you are',
+    description: 'Tell us your stage — trying, treatment, pregnancy, or postpartum — in under a minute.',
   },
   {
-    number: 2,
-    title: 'Browse & connect',
-    description: 'Find posts, members, and circles relevant to your stage and questions.',
+    number: '02',
+    label: 'Step Two',
+    title: 'Find your circle',
+    description: 'Get matched with women at your exact stage, ready to talk when you are.',
   },
   {
-    number: 3,
-    title: 'Join a circle',
-    description: 'Hop into a live video support session with women who truly understand.',
+    number: '03',
+    label: 'Step Three',
+    title: 'Show up as you are',
+    description: 'Ask questions, share what you are going through, and hear from women who understand.',
   },
-];
+] as const;
 
 const containerVariants: Variants = {
   hidden: {},
@@ -35,38 +38,30 @@ export function HowItWorks() {
 
   return (
     <motion.div
-      className="relative flex flex-col justify-between gap-6 md:flex-row"
+      className="grid grid-cols-1 divide-y divide-border rounded-xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0"
       variants={shouldReduceMotion ? undefined : containerVariants}
       initial={shouldReduceMotion ? undefined : 'hidden'}
       whileInView={shouldReduceMotion ? undefined : 'visible'}
       viewport={{ once: true, amount: 0.3 }}
     >
-      <motion.div
-        aria-hidden="true"
-        className="absolute top-7 left-1/4 right-1/4 hidden h-px md:block"
-        style={{
-          backgroundImage: 'linear-gradient(to right, #D14D72 50%, transparent 50%)',
-          backgroundSize: '8px 1px',
-          backgroundRepeat: 'repeat-x',
-          transformOrigin: 'left',
-        }}
-        initial={shouldReduceMotion ? undefined : { scaleX: 0 }}
-        whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-      />
-
       {STEPS.map((step) => (
         <motion.div
           key={step.number}
           variants={shouldReduceMotion ? undefined : stepVariants}
-          className="relative z-10 flex flex-1 flex-col items-center text-center"
+          className="flex flex-col justify-between p-8"
         >
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
-            {step.number}
+          <div>
+            <div className="mb-6 flex items-center justify-between">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-xs font-bold text-foreground">
+                {step.number}
+              </span>
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                {step.label}
+              </span>
+            </div>
+            <h3 className="mb-2 text-base font-bold text-foreground">{step.title}</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
           </div>
-          <h3 className="mb-2 text-base font-semibold text-foreground">{step.title}</h3>
-          <p className="max-w-[280px] text-sm text-muted-foreground">{step.description}</p>
         </motion.div>
       ))}
     </motion.div>
