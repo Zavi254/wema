@@ -27,7 +27,7 @@ export function Sidebar({ userId, user }: { userId: string; user: SidebarUser })
       >
         <Avatar className="h-9 w-9">
           <AvatarImage src={user.image ?? undefined} alt={user.displayAlias} />
-          <AvatarFallback>{initials(user.displayAlias)}</AvatarFallback>
+          <AvatarFallback className="bg-card">{initials(user.displayAlias)}</AvatarFallback>
         </Avatar>
         <div className="flex min-w-0 flex-col gap-1">
           <span className="truncate text-sm font-semibold text-foreground">
