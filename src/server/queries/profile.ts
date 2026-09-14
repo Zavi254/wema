@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { db } from '@/lib/db';
 import {
-  PREGNANCY_STAGES,
+  isPregnancyStage,
   type Interest,
   type PregnancyStage,
   type TreatmentType,
@@ -32,10 +32,6 @@ export type ProfileForViewer =
   | { view: 'full'; isOwner: boolean; profile: FullProfile }
   | { view: 'limited'; profile: LimitedProfile }
   | null;
-
-function isPregnancyStage(value: string | null): value is PregnancyStage {
-  return value !== null && (PREGNANCY_STAGES as readonly string[]).includes(value);
-}
 
 export type OwnProfileForEdit = {
   name: string;

@@ -14,6 +14,10 @@ export const PREGNANCY_STAGES = [
 
 export type PregnancyStage = (typeof PREGNANCY_STAGES)[number];
 
+export function isPregnancyStage(value: string | null): value is PregnancyStage {
+  return value !== null && (PREGNANCY_STAGES as readonly string[]).includes(value);
+}
+
 export const TREATMENT_TYPES = ['IVF', 'IUI', 'other'] as const;
 
 export type TreatmentType = (typeof TREATMENT_TYPES)[number];

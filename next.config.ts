@@ -1,7 +1,21 @@
 import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {/* config options here */};
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'nmdoxefiwynnfdbrttjn.storage.supabase.co',
+        // Scoped to the mamacircle-uploads bucket, not the whole host.
+        // At S11-00's DO Spaces migration, add the DO CDN hostname here too
+        // (or replace this entry) — post/avatar images will silently 404
+        // via next/image otherwise.
+        pathname: '/storage/v1/object/public/mamacircle-uploads/**',
+      },
+    ],
+  },
+};
 
 export default withSentryConfig(nextConfig, {
   // For all available options, see:
