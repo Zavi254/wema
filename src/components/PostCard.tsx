@@ -1,4 +1,6 @@
-import Link from 'next/link';
+'use client';
+
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
 import { Heart, MessageCircle, Bookmark } from 'lucide-react';
@@ -48,14 +50,20 @@ export function PostCard({
   onLikeClick?: () => void;
   onBookmarkClick?: () => void;
 }) {
+  const router = useRouter();
   const categoryStyle = POST_CATEGORY_STYLES[post.category];
   const firstImage = post.imageUrls[0];
   const extraImageCount = post.imageUrls.length - 1;
 
   return (
-    <Link
-      href={`/community/${post.id}`}
-      className="block rounded-xl border border-border bg-card p-6 transition-colors hover:border-border-strong"
+    <article
+      role="link"
+      tabIndex={0}
+      onClick={() => router.push(`/community/${post.id}`)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') router.push(`/community/${post.id}`);
+      }}
+      className="cursor-pointer rounded-xl border border-border bg-card p-6 transition-colors hover:border-border-strong"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -140,6 +148,6 @@ export function PostCard({
       <p className="mt-3 text-xs text-muted-foreground">
         {formatDistanceToNow(post.createdAt, { addSuffix: true })}
       </p>
-    </Link>
+    </article>
   );
 }
