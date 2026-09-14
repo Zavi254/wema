@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ALLOWED_IMAGE_TYPES, MAX_AVATAR_BYTES } from '@/lib/validators/upload';
+import { uploadFileToStorage } from '@/lib/upload-client';
 
 type UploadStatus =
   | { kind: 'idle' }
@@ -29,31 +30,7 @@ export function useAvatarUpload(onUploaded: (publicUrl: string) => void) {
     setStatus({ kind: 'uploading' });
 
     try {
-      const signedUrlRes = await fetch('/api/upload/signed-url', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contentType: file.type }),
-      });
-
-      if (!signedUrlRes.ok) {
-        throw new Error('Could not prepare the upload.');
-      }
-
-      const { uploadUrl, publicUrl } = (await signedUrlRes.json()) as {
-        uploadUrl: string;
-        publicUrl: string;
-      };
-
-      const putRes = await fetch(uploadUrl, {
-        method: 'PUT',
-        headers: { 'Content-Type': file.type },
-        body: file,
-      });
-
-      if (!putRes.ok) {
-        throw new Error('The upload didn’t go through.');
-      }
-
+      const publicUrl = await uploadFileToStorage(file, 'avatar');
       setStatus({ kind: 'idle' });
       onUploaded(publicUrl);
     } catch {

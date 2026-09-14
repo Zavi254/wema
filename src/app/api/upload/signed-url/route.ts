@@ -1,7 +1,11 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { generateUploadUrl } from '@/lib/storage';
-import { IMAGE_EXTENSIONS, signedUrlRequestSchema } from '@/lib/validators/upload';
+import {
+  IMAGE_EXTENSIONS,
+  signedUrlRequestSchema,
+  UPLOAD_PATH_PREFIXES,
+} from '@/lib/validators/upload';
 
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
@@ -15,9 +19,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid content type' }, { status: 400 });
   }
 
-  const { contentType } = parsed.data;
+  const { contentType, purpose } = parsed.data;
   const extension = IMAGE_EXTENSIONS[contentType];
-  const key = `avatars/${user.id}/${crypto.randomUUID()}.${extension}`;
+  const key = `${UPLOAD_PATH_PREFIXES[purpose]}${user.id}/${crypto.randomUUID()}.${extension}`;
 
   const { uploadUrl, publicUrl } = await generateUploadUrl(key, contentType);
 

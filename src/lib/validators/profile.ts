@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { nameSchema } from '@/lib/validators/auth';
+import { UPLOAD_PATH_PREFIXES } from '@/lib/validators/upload';
 
 export const PREGNANCY_STAGES = [
   'trying_naturally',
@@ -55,7 +56,7 @@ export const MIN_INTERESTS = 3;
 // Server-generated key prefix from /src/app/api/upload/signed-url/route.ts
 // (`avatars/${user.id}/${uuid}.ext`) — used to verify a submitted avatarUrl
 // actually belongs to the caller, not just that it's a well-formed URL.
-export const AVATAR_PATH_PREFIX = 'avatars/';
+export const AVATAR_PATH_PREFIX = UPLOAD_PATH_PREFIXES.avatar;
 
 const RESERVED_ALIASES = [
   'admin',

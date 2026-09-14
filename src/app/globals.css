@@ -108,3 +108,11 @@
     @apply font-sans;
   }
 }
+
+.bn-root {
+  --bn-colors-editor-text: var(--foreground);
+  --bn-colors-editor-background: transparent;
+  --bn-colors-border: var(--border);
+  --bn-font-family: var(--font-sans);
+  --bn-shadow-medium: none;
+}
