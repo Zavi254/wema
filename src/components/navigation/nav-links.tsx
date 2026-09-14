@@ -17,7 +17,7 @@ export function NavLinks() {
   return (
     <SidebarGroup>
       <SidebarGroupContent>
-        <SidebarMenu>
+        <SidebarMenu className="gap-1">
           {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
             const isActive = href !== '#' && (pathname === href || pathname.startsWith(`${href}/`));
 
@@ -26,6 +26,7 @@ export function NavLinks() {
                 <SidebarMenuButton
                   isActive={isActive}
                   tooltip={label}
+                  size="lg"
                   className="border-l-[3px] border-transparent data-active:border-primary"
                   render={
                     <Link href={href}>

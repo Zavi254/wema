@@ -32,7 +32,7 @@ export function AppSidebar({ userId, user }: { userId: string; user: SidebarUser
 
         <Link
           href={`/profile/${userId}`}
-          className="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-sidebar-accent"
+          className="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:px-0"
         >
           <Avatar className="h-9 w-9 shrink-0">
             <AvatarImage src={user.image ?? undefined} alt={user.displayAlias} />
