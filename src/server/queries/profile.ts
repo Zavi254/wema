@@ -53,17 +53,21 @@ export type OwnProfileForEdit = {
 export type SidebarUser = {
   displayAlias: string;
   image: string | null;
+  pregnancyStage: PregnancyStage | null;
 };
 
 export const getSidebarUser = cache(async (userId: string): Promise<SidebarUser> => {
   const row = await db.user.findUnique({
     where: { id: userId },
-    select: { displayAlias: true, image: true },
+    select: { displayAlias: true, image: true, pregnancyStage: true },
   });
+
+  const rawStage = row?.pregnancyStage ?? null;
 
   return {
     displayAlias: row?.displayAlias ?? 'Member',
     image: row?.image ?? null,
+    pregnancyStage: isPregnancyStage(rawStage) ? rawStage : null,
   };
 });
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { JourneyBadge } from '@/components/JourneyBadge';
 import { NavLinks } from './nav-links';
 import type { SidebarUser } from '@/server/queries/profile';
 
@@ -28,9 +29,14 @@ export function Sidebar({ userId, user }: { userId: string; user: SidebarUser })
           <AvatarImage src={user.image ?? undefined} alt={user.displayAlias} />
           <AvatarFallback>{initials(user.displayAlias)}</AvatarFallback>
         </Avatar>
-        <span className="truncate text-sm font-semibold text-foreground">
-          {user.displayAlias}
-        </span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="truncate text-sm font-semibold text-foreground">
+            {user.displayAlias}
+          </span>
+          {user.pregnancyStage && (
+            <JourneyBadge pregnancyStage={user.pregnancyStage} className="w-fit px-2 py-0 text-[10px]" />
+          )}
+        </div>
       </Link>
 
       <NavLinks />
