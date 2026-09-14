@@ -1,0 +1,39 @@
+import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { NavLinks } from './nav-links';
+import type { SidebarUser } from '@/server/queries/profile';
+
+function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+}
+
+export function Sidebar({ userId, user }: { userId: string; user: SidebarUser }) {
+  return (
+    <aside className="hidden w-[280px] shrink-0 flex-col border-r border-border bg-sidebar lg:flex">
+      <div className="p-6">
+        <span className="text-xl font-bold text-primary">MamaCircle</span>
+      </div>
+
+      <Link
+        href={`/profile/${userId}`}
+        className="mx-3 mb-4 flex items-center gap-3 rounded-md px-3 py-2 hover:bg-secondary"
+      >
+        <Avatar className="h-9 w-9">
+          <AvatarImage src={user.image ?? undefined} alt={user.displayAlias} />
+          <AvatarFallback>{initials(user.displayAlias)}</AvatarFallback>
+        </Avatar>
+        <span className="truncate text-sm font-semibold text-foreground">
+          {user.displayAlias}
+        </span>
+      </Link>
+
+      <NavLinks />
+    </aside>
+  );
+}

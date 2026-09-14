@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { db } from '@/lib/db';
 import {
   PREGNANCY_STAGES,
@@ -48,6 +49,23 @@ export type OwnProfileForEdit = {
   interests: Interest[];
   isPrivate: boolean;
 };
+
+export type SidebarUser = {
+  displayAlias: string;
+  image: string | null;
+};
+
+export const getSidebarUser = cache(async (userId: string): Promise<SidebarUser> => {
+  const row = await db.user.findUnique({
+    where: { id: userId },
+    select: { displayAlias: true, image: true },
+  });
+
+  return {
+    displayAlias: row?.displayAlias ?? 'Member',
+    image: row?.image ?? null,
+  };
+});
 
 export async function getOwnProfileForEdit(userId: string): Promise<OwnProfileForEdit | null> {
   const row = await db.user.findUnique({
