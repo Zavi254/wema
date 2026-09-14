@@ -1,6 +1,6 @@
 import { db } from '@/lib/db';
 import { isPregnancyStage } from '@/lib/validators/profile';
-import { isPostCategory } from '@/lib/validators/post';
+import { isPostCategory, FEED_PAGE_SIZE } from '@/lib/validators/post';
 import type { PostCardPost } from '@/components/PostCard';
 
 export type FeedPost = {
@@ -9,11 +9,17 @@ export type FeedPost = {
   isBookmarked: boolean;
 };
 
-export async function getFeedPosts(viewerId: string, limit = 20): Promise<FeedPost[]> {
+export type FeedPage = {
+  items: FeedPost[];
+  nextCursor: string | null;
+};
+
+export async function getFeedPosts(viewerId: string, cursor: string | null): Promise<FeedPage> {
   const rows = await db.post.findMany({
     where: { isPublished: true },
-    orderBy: { createdAt: 'desc' },
-    take: limit,
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    take: FEED_PAGE_SIZE,
+    ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
     select: {
       id: true,
       title: true,
@@ -33,7 +39,12 @@ export async function getFeedPosts(viewerId: string, limit = 20): Promise<FeedPo
     },
   });
 
-  if (rows.length === 0) return [];
+  // Derived from the raw (pre-category-filter) rows, so a single malformed
+  // row can never silently truncate the page count or stall pagination.
+  const lastRow = rows.length === FEED_PAGE_SIZE ? rows[rows.length - 1] : undefined;
+  const nextCursor = lastRow ? lastRow.id : null;
+
+  if (rows.length === 0) return { items: [], nextCursor: null };
 
   const postIds = rows.map((row) => row.id);
 
@@ -51,12 +62,12 @@ export async function getFeedPosts(viewerId: string, limit = 20): Promise<FeedPo
   const likedIds = new Set(likes.map((l) => l.postId));
   const bookmarkedIds = new Set(bookmarks.map((b) => b.postId));
 
-  const feedPosts: FeedPost[] = [];
+  const items: FeedPost[] = [];
 
   for (const row of rows) {
     if (!isPostCategory(row.category)) continue;
 
-    feedPosts.push({
+    items.push({
       post: {
         id: row.id,
         title: row.title,
@@ -77,5 +88,5 @@ export async function getFeedPosts(viewerId: string, limit = 20): Promise<FeedPo
     });
   }
 
-  return feedPosts;
+  return { items, nextCursor };
 }

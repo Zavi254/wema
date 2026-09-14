@@ -13,6 +13,9 @@ export const CONTENT_MIN_LENGTH = 20;
 export const MAX_TAGS = 5;
 export const MAX_TAG_LENGTH = 24;
 export const MAX_POST_IMAGES = 3;
+export const FEED_PAGE_SIZE = 10;
+
+export const feedPageSchema = z.object({ cursor: z.string().nullable() }).strict();
 
 export const postTagSchema = z
   .string()
