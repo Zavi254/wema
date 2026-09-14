@@ -3,6 +3,10 @@ import { z } from 'zod';
 export const POST_CATEGORIES = ['question', 'experience', 'tip', 'support'] as const;
 export type PostCategory = (typeof POST_CATEGORIES)[number];
 
+export function isPostCategory(value: string): value is PostCategory {
+  return (POST_CATEGORIES as readonly string[]).includes(value);
+}
+
 export const TITLE_MIN_LENGTH = 5;
 export const TITLE_MAX_LENGTH = 200;
 export const CONTENT_MIN_LENGTH = 20;

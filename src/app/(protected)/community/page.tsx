@@ -1,15 +1,24 @@
-// Placeholder — the real community feed is Sprint 4 scope (S4-06). This
-// file exists so (protected)/layout.tsx's onboarding-completion guard
-// actually runs for this route: a URL with no page.tsx 404s without ever
-// invoking its wrapping layout, which meant new users hitting this
-// hardcoded post-auth redirect target never got sent to /onboarding.
-export default function CommunityPage() {
+import { requireAuth } from '@/lib/auth';
+import { getFeedPosts } from '@/server/queries/feed';
+import { PostCard } from '@/components/PostCard';
+
+export default async function CommunityPage() {
+  const user = await requireAuth();
+  const feedPosts = await getFeedPosts(user.id);
+
   return (
-    <main className="mx-auto max-w-[680px] p-8 text-center">
-      <h1 className="text-xl font-semibold text-foreground">Community feed coming soon</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        We&apos;re still building this page — check back soon.
-      </p>
+    <main className="mx-auto w-full max-w-[680px] p-4">
+      {feedPosts.length === 0 ? (
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          No posts yet — be the first to share something.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {feedPosts.map(({ post, isLiked, isBookmarked }) => (
+            <PostCard key={post.id} post={post} isLiked={isLiked} isBookmarked={isBookmarked} />
+          ))}
+        </div>
+      )}
     </main>
   );
 }
