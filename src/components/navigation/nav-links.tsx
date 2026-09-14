@@ -8,18 +8,23 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { NAV_ITEMS } from '@/lib/navigation';
 
 export function NavLinks() {
   const pathname = usePathname();
+  const { isMobile, setOpenMobile } = useSidebar();
 
   return (
     <SidebarGroup>
       <SidebarGroupContent>
         <SidebarMenu className="gap-1">
           {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
-            const isActive = href !== '#' && (pathname === href || pathname.startsWith(`${href}/`));
+            const hasExactMatch = NAV_ITEMS.some((item) => item.href === pathname);
+            const isActive =
+              href !== '#' &&
+              (pathname === href || (!hasExactMatch && pathname.startsWith(`${href}/`)));
 
             return (
               <SidebarMenuItem key={label}>
@@ -29,7 +34,7 @@ export function NavLinks() {
                   size="lg"
                   className="border-l-[3px] border-transparent data-active:border-primary"
                   render={
-                    <Link href={href}>
+                    <Link href={href} onClick={() => isMobile && setOpenMobile(false)}>
                       <Icon />
                       <span className="group-data-[collapsible=icon]:hidden">{label}</span>
                     </Link>

@@ -67,7 +67,9 @@ function TabLink({
   pathname: string;
 }) {
   const { label, href, icon: Icon } = item;
-  const isActive = href !== '#' && (pathname === href || pathname.startsWith(`${href}/`));
+  const hasExactMatch = TAB_ITEMS.some((tabItem) => tabItem.href === pathname);
+  const isActive =
+    href !== '#' && (pathname === href || (!hasExactMatch && pathname.startsWith(`${href}/`)));
 
   return (
     <Link
