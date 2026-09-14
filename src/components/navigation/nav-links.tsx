@@ -31,7 +31,7 @@ export function NavLinks() {
                   render={
                     <Link href={href}>
                       <Icon />
-                      <span>{label}</span>
+                      <span className="group-data-[collapsible=icon]:hidden">{label}</span>
                     </Link>
                   }
                 />
