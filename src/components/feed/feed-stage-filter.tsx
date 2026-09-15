@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -8,10 +11,23 @@ import { BADGE_STYLES, BADGE_LABELS } from '@/components/JourneyBadge';
 export function FeedStageFilter({ filters }: { filters: FeedFilters }) {
   const activeStage = filters.stage;
   const triggerStyle = activeStage ? BADGE_STYLES[activeStage] : null;
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      const details = detailsRef.current;
+      if (details && details.open && !details.contains(event.target as Node)) {
+        details.open = false;
+      }
+    }
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, []);
 
   return (
     <nav aria-label="Filter posts by journey stage">
-      <details className="group relative w-fit">
+      <details ref={detailsRef} className="group relative w-fit">
         <summary
           className={cn(
             'flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors',
