@@ -10,6 +10,7 @@ import { POST_CATEGORY_STYLES, POST_CATEGORY_LABELS } from '@/components/post-fo
 import { MedicalDisclaimer } from '@/components/MedicalDisclaimer';
 import { PostContentViewer } from '@/components/post-detail/post-content-viewer';
 import { PostImageGallery } from '@/components/post-detail/post-image-gallery';
+import { CommentSection } from '@/components/post-detail/comment-section';
 import { initials } from '@/lib/utils';
 
 export default async function PostDetailPage({
@@ -17,7 +18,7 @@ export default async function PostDetailPage({
 }: {
   params: Promise<{ postId: string }>;
 }) {
-  await requireAuth();
+  const user = await requireAuth();
   const { postId } = await params;
   const post = await getPostById(postId);
 
@@ -82,6 +83,8 @@ export default async function PostDetailPage({
           {formatDistanceToNow(post.createdAt, { addSuffix: true })}
         </p>
       </article>
+
+      <CommentSection postId={post.id} commentsCount={post.commentsCount} viewerId={user.id} />
     </main>
   );
 }

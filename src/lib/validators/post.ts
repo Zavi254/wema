@@ -99,3 +99,15 @@ export const createPostSchema = z
     imageUrls: z.array(z.string()).max(MAX_POST_IMAGES),
   })
   .strict();
+
+export const COMMENT_MIN_LENGTH = 1;
+export const COMMENT_MAX_LENGTH = 2000;
+export const COMMENT_PAGE_SIZE = 20;
+
+export const createCommentSchema = z
+  .object({
+    postId: z.string().min(1),
+    content: z.string().trim().min(COMMENT_MIN_LENGTH).max(COMMENT_MAX_LENGTH),
+    parentId: z.string().min(1).nullable(),
+  })
+  .strict();
