@@ -1,6 +1,6 @@
 import { db } from '@/lib/db';
 import { isPregnancyStage } from '@/lib/validators/profile';
-import { isPostCategory, FEED_PAGE_SIZE } from '@/lib/validators/post';
+import { isPostCategory, FEED_PAGE_SIZE, type FeedFilters } from '@/lib/validators/post';
 import type { PostCardPost } from '@/components/PostCard';
 
 export type FeedPost = {
@@ -14,9 +14,18 @@ export type FeedPage = {
   nextCursor: string | null;
 };
 
-export async function getFeedPosts(viewerId: string, cursor: string | null): Promise<FeedPage> {
+export async function getFeedPosts(
+  viewerId: string,
+  opts: { cursor: string | null } & FeedFilters,
+): Promise<FeedPage> {
+  const { cursor, category, stage } = opts;
+
   const rows = await db.post.findMany({
-    where: { isPublished: true },
+    where: {
+      isPublished: true,
+      ...(category ? { category } : {}),
+      ...(stage ? { author: { pregnancyStage: stage } } : {}),
+    },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     take: FEED_PAGE_SIZE,
     ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),

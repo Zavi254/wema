@@ -16,5 +16,12 @@ export async function loadFeedPage(input: unknown) {
     return { error: treeifyError(parsed.error) };
   }
 
-  return { data: await getFeedPosts(user.id, parsed.data.cursor) };
+  return {
+    data: await getFeedPosts(user.id, {
+      cursor: parsed.data.cursor,
+      category: parsed.data.category ?? null,
+      stage: parsed.data.stage ?? null,
+      sort: parsed.data.sort,
+    }),
+  };
 }

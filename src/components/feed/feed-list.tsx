@@ -7,15 +7,16 @@ import { PostCard } from '@/components/PostCard';
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
 import { loadFeedPage } from '@/server/actions/feed';
 import type { FeedPage } from '@/server/queries/feed';
+import type { FeedFilters } from '@/lib/validators/post';
 
-export function FeedList({ initialPage }: { initialPage: FeedPage }) {
+export function FeedList({ filters, initialPage }: { filters: FeedFilters; initialPage: FeedPage }) {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const isSentinelVisible = useIntersectionObserver(sentinelRef);
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
-    queryKey: ['feed'],
+    queryKey: ['feed', filters],
     queryFn: async ({ pageParam }) => {
-      const result = await loadFeedPage({ cursor: pageParam });
+      const result = await loadFeedPage({ cursor: pageParam, ...filters });
       if ('error' in result) {
         throw new Error(typeof result.error === 'string' ? result.error : 'Could not load posts');
       }
@@ -24,6 +25,7 @@ export function FeedList({ initialPage }: { initialPage: FeedPage }) {
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.nextCursor,
     initialData: { pages: [initialPage], pageParams: [null] },
+    initialDataUpdatedAt: () => Date.now(),
   });
 
   useEffect(() => {

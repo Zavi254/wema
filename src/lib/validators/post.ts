@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PREGNANCY_STAGES, isPregnancyStage, type PregnancyStage } from '@/lib/validators/profile';
 
 export const POST_CATEGORIES = ['question', 'experience', 'tip', 'support'] as const;
 export type PostCategory = (typeof POST_CATEGORIES)[number];
@@ -15,7 +16,48 @@ export const MAX_TAG_LENGTH = 24;
 export const MAX_POST_IMAGES = 3;
 export const FEED_PAGE_SIZE = 10;
 
-export const feedPageSchema = z.object({ cursor: z.string().nullable() }).strict();
+export const FEED_SORTS = ['newest', 'liked', 'discussed'] as const;
+export type FeedSort = (typeof FEED_SORTS)[number];
+
+export type FeedFilters = {
+  category: PostCategory | null;
+  stage: PregnancyStage | null;
+  sort: FeedSort;
+};
+
+export function parseFeedFilters(params: {
+  category?: string;
+  stage?: string;
+  sort?: string;
+}): FeedFilters {
+  const category = params.category && isPostCategory(params.category) ? params.category : null;
+  const stage = params.stage && isPregnancyStage(params.stage) ? params.stage : null;
+  const sort =
+    params.sort && (FEED_SORTS as readonly string[]).includes(params.sort)
+      ? (params.sort as FeedSort)
+      : 'newest';
+
+  return { category, stage, sort };
+}
+
+export function buildFeedHref(filters: Partial<FeedFilters>): string {
+  const searchParams = new URLSearchParams();
+  if (filters.category) searchParams.set('category', filters.category);
+  if (filters.stage) searchParams.set('stage', filters.stage);
+  if (filters.sort && filters.sort !== 'newest') searchParams.set('sort', filters.sort);
+
+  const query = searchParams.toString();
+  return query ? `/community?${query}` : '/community';
+}
+
+export const feedPageSchema = z
+  .object({
+    cursor: z.string().nullable(),
+    category: z.enum(POST_CATEGORIES).nullish(),
+    stage: z.enum(PREGNANCY_STAGES).nullish(),
+    sort: z.enum(FEED_SORTS).default('newest'),
+  })
+  .strict();
 
 export const postTagSchema = z
   .string()

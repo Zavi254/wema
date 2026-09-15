@@ -16,6 +16,13 @@ export const POST_CATEGORY_LABELS: Record<PostCategory, string> = {
   support: 'Support',
 };
 
+export const POST_CATEGORY_FILTER_LABELS: Record<PostCategory, string> = {
+  question: 'Questions',
+  experience: 'Experiences',
+  tip: 'Tips',
+  support: 'Support',
+};
+
 export function CategoryPicker({
   value,
   onChange,

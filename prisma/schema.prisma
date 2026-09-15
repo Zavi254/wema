@@ -122,7 +122,7 @@ model Post {
 
   @@index([createdAt(sort: Desc)])
   @@index([authorId])
-  @@index([category])
+  @@index([isPublished, category, createdAt(sort: Desc), id(sort: Desc)])
 }
 
 model Comment {
