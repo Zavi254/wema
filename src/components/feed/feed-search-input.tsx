@@ -16,7 +16,7 @@ export function FeedSearchInput({
         <Search className="text-muted-foreground" />
       </InputGroupAddon>
       <InputGroupInput
-        type="search"
+        type="text"
         aria-label="Search posts"
         placeholder="Search posts..."
         value={value}

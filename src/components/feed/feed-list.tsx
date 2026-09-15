@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { PostCard } from '@/components/PostCard';
@@ -10,9 +10,27 @@ import { loadFeedPage } from '@/server/actions/feed';
 import type { FeedPage } from '@/server/queries/feed';
 import type { FeedFilters } from '@/lib/validators/post';
 
-export function FeedList({ filters, initialPage }: { filters: FeedFilters; initialPage: FeedPage }) {
+function filtersEqual(a: FeedFilters, b: FeedFilters): boolean {
+  return a.category === b.category && a.stage === b.stage && a.sort === b.sort && a.search === b.search;
+}
+
+export function FeedList({
+  filters,
+  initialFilters,
+  initialPage,
+}: {
+  filters: FeedFilters;
+  initialFilters: FeedFilters;
+  initialPage: FeedPage;
+}) {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const isSentinelVisible = useIntersectionObserver(sentinelRef);
+
+  const isInitialFilters = filtersEqual(filters, initialFilters);
+  const seed = useMemo(
+    () => (isInitialFilters ? { pages: [initialPage], pageParams: [null] } : undefined),
+    [isInitialFilters, initialPage],
+  );
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useInfiniteQuery({
     queryKey: ['feed', filters],
@@ -25,8 +43,8 @@ export function FeedList({ filters, initialPage }: { filters: FeedFilters; initi
     },
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.nextCursor,
-    initialData: { pages: [initialPage], pageParams: [null] },
-    initialDataUpdatedAt: () => Date.now(),
+    initialData: seed,
+    initialDataUpdatedAt: isInitialFilters ? () => Date.now() : undefined,
     placeholderData: keepPreviousData,
   });
 

@@ -33,7 +33,7 @@ export function FeedSearchAndList({
         </div>
       </div>
 
-      <FeedList filters={filters} initialPage={initialPage} />
+      <FeedList filters={filters} initialFilters={initialFilters} initialPage={initialPage} />
     </>
   );
 }
