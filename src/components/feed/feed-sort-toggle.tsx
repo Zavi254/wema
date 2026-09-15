@@ -20,10 +20,10 @@ export function FeedSortToggle({ filters }: { filters: FeedFilters }) {
             href={buildFeedHref(filters, { sort })}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors',
+              'rounded-full border px-4 py-1.5 text-sm transition-colors',
               isActive
-                ? 'border-border bg-muted text-foreground'
-                : 'border-border text-muted-foreground hover:bg-muted',
+                ? 'border-foreground bg-foreground font-semibold text-background'
+                : 'border-border font-medium text-muted-foreground hover:border-border-strong hover:text-foreground',
             )}
           >
             {SORT_LABELS[sort]}
