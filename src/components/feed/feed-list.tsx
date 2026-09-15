@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { PostCard } from '@/components/PostCard';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
 import { loadFeedPage } from '@/server/actions/feed';
 import type { FeedPage } from '@/server/queries/feed';
@@ -13,7 +14,7 @@ export function FeedList({ filters, initialPage }: { filters: FeedFilters; initi
   const sentinelRef = useRef<HTMLDivElement>(null);
   const isSentinelVisible = useIntersectionObserver(sentinelRef);
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useInfiniteQuery({
     queryKey: ['feed', filters],
     queryFn: async ({ pageParam }) => {
       const result = await loadFeedPage({ cursor: pageParam, ...filters });
@@ -26,6 +27,7 @@ export function FeedList({ filters, initialPage }: { filters: FeedFilters; initi
     getNextPageParam: (lastPage) => lastPage.nextCursor,
     initialData: { pages: [initialPage], pageParams: [null] },
     initialDataUpdatedAt: () => Date.now(),
+    placeholderData: keepPreviousData,
   });
 
   useEffect(() => {
@@ -34,10 +36,38 @@ export function FeedList({ filters, initialPage }: { filters: FeedFilters; initi
     }
   }, [isSentinelVisible, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  const posts = data.pages.flatMap((page) => page.items);
+  const posts = data?.pages.flatMap((page) => page.items) ?? [];
+
+  if (isPending) {
+    return (
+      <div className="flex flex-col gap-4">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6">
+            <Skeleton className="h-10 w-10 rounded-full" />
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (posts.length === 0) {
+    return (
+      <p className="py-16 text-center text-sm text-muted-foreground" role="status" aria-live="polite">
+        {filters.search
+          ? `No posts match "${filters.search}" — try a different search or clear your filters.`
+          : 'No posts here yet — try a different filter, or be the first to share something.'}
+      </p>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="sr-only" role="status" aria-live="polite">
+        {posts.length} posts found
+      </p>
+
       {posts.map(({ post, isLiked, isBookmarked }) => (
         <PostCard key={post.id} post={post} isLiked={isLiked} isBookmarked={isBookmarked} />
       ))}

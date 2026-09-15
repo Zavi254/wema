@@ -25,13 +25,25 @@ export async function getFeedPosts(
   viewerId: string,
   opts: { cursor: string | null } & FeedFilters,
 ): Promise<FeedPage> {
-  const { cursor, category, stage, sort } = opts;
+  const { cursor, category, stage, sort, search } = opts;
 
   const rows = await db.post.findMany({
     where: {
       isPublished: true,
       ...(category ? { category } : {}),
       ...(stage ? { authorStageAtPost: stage } : {}),
+      // Unindexed ILIKE-equivalent substring match — fine at current scale
+      // (a handful of posts). Revisit in Sprint 10 (alongside S10-18/S10-19)
+      // once real volume exists; prefer Postgres native full-text search
+      // (tsvector + GIN) over pg_trgm, since contentText is prose.
+      ...(search
+        ? {
+            OR: [
+              { title: { contains: search, mode: 'insensitive' } },
+              { contentText: { contains: search, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
     },
     orderBy: FEED_ORDER_BY[sort],
     take: FEED_PAGE_SIZE,

@@ -22,6 +22,7 @@ export async function loadFeedPage(input: unknown) {
       category: parsed.data.category ?? null,
       stage: parsed.data.stage ?? null,
       sort: parsed.data.sort,
+      search: parsed.data.search ?? null,
     }),
   };
 }

@@ -19,16 +19,21 @@ export const FEED_PAGE_SIZE = 10;
 export const FEED_SORTS = ['newest', 'liked', 'discussed'] as const;
 export type FeedSort = (typeof FEED_SORTS)[number];
 
+export const SEARCH_MAX_LENGTH = 100;
+export const SEARCH_MIN_LENGTH = 2;
+
 export type FeedFilters = {
   category: PostCategory | null;
   stage: PregnancyStage | null;
   sort: FeedSort;
+  search: string | null;
 };
 
 export function parseFeedFilters(params: {
   category?: string;
   stage?: string;
   sort?: string;
+  q?: string;
 }): FeedFilters {
   const category = params.category && isPostCategory(params.category) ? params.category : null;
   const stage = params.stage && isPregnancyStage(params.stage) ? params.stage : null;
@@ -36,8 +41,10 @@ export function parseFeedFilters(params: {
     params.sort && (FEED_SORTS as readonly string[]).includes(params.sort)
       ? (params.sort as FeedSort)
       : 'newest';
+  const trimmedQuery = params.q?.trim().slice(0, SEARCH_MAX_LENGTH) ?? '';
+  const search = trimmedQuery.length >= SEARCH_MIN_LENGTH ? trimmedQuery : null;
 
-  return { category, stage, sort };
+  return { category, stage, sort, search };
 }
 
 export function buildFeedHref(current: FeedFilters, changes: Partial<FeedFilters>): string {
@@ -45,12 +52,14 @@ export function buildFeedHref(current: FeedFilters, changes: Partial<FeedFilters
     category: 'category' in changes ? (changes.category ?? null) : current.category,
     stage: 'stage' in changes ? (changes.stage ?? null) : current.stage,
     sort: 'sort' in changes ? (changes.sort ?? 'newest') : current.sort,
+    search: 'search' in changes ? (changes.search ?? null) : current.search,
   };
 
   const searchParams = new URLSearchParams();
   if (next.category) searchParams.set('category', next.category);
   if (next.stage) searchParams.set('stage', next.stage);
   if (next.sort !== 'newest') searchParams.set('sort', next.sort);
+  if (next.search) searchParams.set('q', next.search);
 
   const query = searchParams.toString();
   return query ? `/community?${query}` : '/community';
@@ -62,6 +71,7 @@ export const feedPageSchema = z
     category: z.enum(POST_CATEGORIES).nullish(),
     stage: z.enum(PREGNANCY_STAGES).nullish(),
     sort: z.enum(FEED_SORTS).default('newest'),
+    search: z.string().trim().max(SEARCH_MAX_LENGTH).nullish(),
   })
   .strict();
 
