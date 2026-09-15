@@ -25,6 +25,10 @@ export function FeedStageFilter({ filters }: { filters: FeedFilters }) {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
+  function closeOnSelect() {
+    if (detailsRef.current) detailsRef.current.open = false;
+  }
+
   return (
     <nav aria-label="Filter posts by journey stage">
       <details ref={detailsRef} className="group relative w-fit">
@@ -51,6 +55,7 @@ export function FeedStageFilter({ filters }: { filters: FeedFilters }) {
           <Link
             href={buildFeedHref(filters, { stage: null })}
             aria-current={activeStage === null ? 'page' : undefined}
+            onClick={closeOnSelect}
             className={cn(
               'rounded-md px-3 py-2 text-sm',
               activeStage === null
@@ -69,6 +74,7 @@ export function FeedStageFilter({ filters }: { filters: FeedFilters }) {
                 key={stage}
                 href={buildFeedHref(filters, { stage })}
                 aria-current={isActive ? 'page' : undefined}
+                onClick={closeOnSelect}
                 className={cn(
                   'rounded-md px-3 py-2 text-sm',
                   isActive ? 'bg-muted font-semibold text-foreground' : 'text-muted-foreground hover:bg-muted',
