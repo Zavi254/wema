@@ -4,17 +4,8 @@ import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { JourneyBadge } from '@/components/JourneyBadge';
 import { useSidebar } from '@/components/ui/sidebar';
+import { initials } from '@/lib/utils';
 import type { SidebarUser } from '@/server/queries/profile';
-
-function initials(name: string): string {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-}
 
 export function MiniProfileLink({ userId, user }: { userId: string; user: SidebarUser }) {
   const { isMobile, setOpenMobile } = useSidebar();

@@ -7,16 +7,7 @@ import { JourneyBadge } from '@/components/JourneyBadge';
 import { JourneyStageWidget } from '@/components/JourneyStageWidget';
 import { getCurrentUser } from '@/lib/auth';
 import { getProfileForViewer } from '@/server/queries/profile';
-
-function initials(name: string): string {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-}
+import { initials } from '@/lib/utils';
 
 function memberSince(date: Date): string {
   return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });

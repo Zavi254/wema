@@ -1,6 +1,8 @@
 import { requireAuth } from '@/lib/auth';
 import { getFeedPosts } from '@/server/queries/feed';
+import { getSidebarUser } from '@/server/queries/profile';
 import { parseFeedFilters } from '@/lib/validators/post';
+import { PostComposerLink } from '@/components/feed/post-composer-link';
 import { FeedFilterTabs } from '@/components/feed/feed-filter-tabs';
 import { FeedStageFilter } from '@/components/feed/feed-stage-filter';
 import { FeedList } from '@/components/feed/feed-list';
@@ -13,10 +15,15 @@ export default async function CommunityPage({
   const user = await requireAuth();
   const params = await searchParams;
   const filters = parseFeedFilters(params);
-  const firstPage = await getFeedPosts(user.id, { cursor: null, ...filters });
+  const [firstPage, sidebarUser] = await Promise.all([
+    getFeedPosts(user.id, { cursor: null, ...filters }),
+    getSidebarUser(user.id),
+  ]);
 
   return (
     <main className="mx-auto flex w-full max-w-[680px] flex-col gap-4 p-4">
+      <PostComposerLink user={sidebarUser} />
+
       <div className="flex flex-col gap-3">
         <FeedFilterTabs filters={filters} />
         <FeedStageFilter filters={filters} />

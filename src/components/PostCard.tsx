@@ -7,7 +7,7 @@ import { Heart, MessageCircle, Bookmark } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { JourneyBadge } from '@/components/JourneyBadge';
 import { POST_CATEGORY_STYLES, POST_CATEGORY_LABELS } from '@/components/post-form/category-picker';
-import { cn } from '@/lib/utils';
+import { cn, initials } from '@/lib/utils';
 import type { PregnancyStage } from '@/lib/validators/profile';
 import type { PostCategory } from '@/lib/validators/post';
 
@@ -26,16 +26,6 @@ export type PostCardPost = {
     pregnancyStage: PregnancyStage | null;
   };
 };
-
-function initials(name: string): string {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-}
 
 export function PostCard({
   post,
