@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Geist_Mono } from 'next/font/google';
+import { Nunito_Sans, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Providers } from './providers';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const nunitoSans = Nunito_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
 });
@@ -31,7 +31,7 @@ export default function RootLayout({
       className={cn(
         'h-full',
         'antialiased',
-        plusJakartaSans.variable,
+        nunitoSans.variable,
         geistMono.variable,
         'font-sans',
       )}
