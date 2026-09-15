@@ -1,0 +1,69 @@
+import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { buildFeedHref, type FeedFilters } from '@/lib/validators/post';
+import { PREGNANCY_STAGES } from '@/lib/validators/profile';
+import { BADGE_STYLES, BADGE_LABELS } from '@/components/JourneyBadge';
+
+export function FeedStageFilter({ filters }: { filters: FeedFilters }) {
+  const activeStage = filters.stage;
+  const triggerStyle = activeStage ? BADGE_STYLES[activeStage] : null;
+
+  return (
+    <nav aria-label="Filter posts by journey stage">
+      <details className="group relative w-fit">
+        <summary
+          className={cn(
+            'flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors',
+            !activeStage && 'border-border text-muted-foreground hover:bg-muted',
+          )}
+          style={
+            triggerStyle
+              ? {
+                  backgroundColor: triggerStyle.bg,
+                  color: triggerStyle.text,
+                  borderColor: triggerStyle.border,
+                }
+              : undefined
+          }
+        >
+          {activeStage ? BADGE_LABELS[activeStage] : 'All stages'}
+          <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
+        </summary>
+
+        <div className="absolute left-0 top-full z-40 mt-2 flex min-w-48 flex-col gap-0.5 rounded-lg border border-border bg-card p-1 shadow-none">
+          <Link
+            href={buildFeedHref(filters, { stage: null })}
+            aria-current={activeStage === null ? 'page' : undefined}
+            className={cn(
+              'rounded-md px-3 py-2 text-sm',
+              activeStage === null
+                ? 'bg-muted font-semibold text-foreground'
+                : 'text-muted-foreground hover:bg-muted',
+            )}
+          >
+            All stages
+          </Link>
+
+          {PREGNANCY_STAGES.map((stage) => {
+            const isActive = activeStage === stage;
+
+            return (
+              <Link
+                key={stage}
+                href={buildFeedHref(filters, { stage })}
+                aria-current={isActive ? 'page' : undefined}
+                className={cn(
+                  'rounded-md px-3 py-2 text-sm',
+                  isActive ? 'bg-muted font-semibold text-foreground' : 'text-muted-foreground hover:bg-muted',
+                )}
+              >
+                {BADGE_LABELS[stage]}
+              </Link>
+            );
+          })}
+        </div>
+      </details>
+    </nav>
+  );
+}

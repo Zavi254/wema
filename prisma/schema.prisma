@@ -107,6 +107,7 @@ model Post {
   content       Json
   contentText   String
   category      String // question | experience | tip | support
+  authorStageAtPost String?
   tags          String[]
   imageUrls     String[]
   likesCount    Int      @default(0)

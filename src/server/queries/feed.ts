@@ -24,7 +24,7 @@ export async function getFeedPosts(
     where: {
       isPublished: true,
       ...(category ? { category } : {}),
-      ...(stage ? { author: { pregnancyStage: stage } } : {}),
+      ...(stage ? { authorStageAtPost: stage } : {}),
     },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     take: FEED_PAGE_SIZE,

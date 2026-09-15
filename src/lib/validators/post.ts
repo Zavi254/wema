@@ -40,11 +40,17 @@ export function parseFeedFilters(params: {
   return { category, stage, sort };
 }
 
-export function buildFeedHref(filters: Partial<FeedFilters>): string {
+export function buildFeedHref(current: FeedFilters, changes: Partial<FeedFilters>): string {
+  const next: FeedFilters = {
+    category: 'category' in changes ? (changes.category ?? null) : current.category,
+    stage: 'stage' in changes ? (changes.stage ?? null) : current.stage,
+    sort: 'sort' in changes ? (changes.sort ?? 'newest') : current.sort,
+  };
+
   const searchParams = new URLSearchParams();
-  if (filters.category) searchParams.set('category', filters.category);
-  if (filters.stage) searchParams.set('stage', filters.stage);
-  if (filters.sort && filters.sort !== 'newest') searchParams.set('sort', filters.sort);
+  if (next.category) searchParams.set('category', next.category);
+  if (next.stage) searchParams.set('stage', next.stage);
+  if (next.sort !== 'newest') searchParams.set('sort', next.sort);
 
   const query = searchParams.toString();
   return query ? `/community?${query}` : '/community';

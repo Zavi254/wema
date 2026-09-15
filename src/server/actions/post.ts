@@ -9,6 +9,7 @@ import { db } from '@/lib/db';
 import { createPostSchema } from '@/lib/validators/post';
 import { UPLOAD_PATH_PREFIXES } from '@/lib/validators/upload';
 import { extractPlainText } from '@/lib/blocknote-text';
+import { getAuthorStage } from '@/lib/onboarding-guard';
 
 function assertOwnPostImageUrls(imageUrls: string[], userId: string): string | null {
   const expectedPrefix = `${process.env.DO_SPACES_CDN_URL}/${UPLOAD_PATH_PREFIXES.post}${userId}/`;
@@ -38,6 +39,11 @@ export async function createPost(input: unknown) {
     return { error: 'Post content is too short' };
   }
 
+  // Snapshot the author's stage at this moment — never re-derived later, so a
+  // future stage change (loss, treatment outcome, birth) can't retroactively
+  // re-file an existing post. See DECISIONS.md.
+  const authorStageAtPost = await getAuthorStage(user.id);
+
   const post = await db.post.create({
     data: {
       authorId: user.id,
@@ -47,6 +53,7 @@ export async function createPost(input: unknown) {
       category: data.category,
       tags: data.tags,
       imageUrls: data.imageUrls,
+      authorStageAtPost,
     },
   });
 

@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import type { PregnancyStage } from '@/lib/validators/profile';
 
-const BADGE_STYLES: Record<PregnancyStage, { bg: string; text: string; border: string }> = {
+export const BADGE_STYLES: Record<PregnancyStage, { bg: string; text: string; border: string }> = {
   trying_naturally: { bg: '#F3E8FF', text: '#7C3AED', border: '#DDD6FE' },
   fertility_treatment: { bg: '#FCE7F3', text: '#BE185D', border: '#FBCFE8' },
   trimester1: { bg: '#DCFCE7', text: '#15803D', border: '#BBF7D0' },
@@ -11,7 +11,7 @@ const BADGE_STYLES: Record<PregnancyStage, { bg: string; text: string; border: s
   supporter: { bg: '#E0F2FE', text: '#0369A1', border: '#7DD3FC' },
 };
 
-const BADGE_LABELS: Record<PregnancyStage, string> = {
+export const BADGE_LABELS: Record<PregnancyStage, string> = {
   trying_naturally: 'Trying Naturally',
   fertility_treatment: 'Fertility Treatment',
   trimester1: 'First Trimester',

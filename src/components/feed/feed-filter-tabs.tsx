@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { POST_CATEGORIES, buildFeedHref, type PostCategory } from '@/lib/validators/post';
+import { POST_CATEGORIES, buildFeedHref, type FeedFilters } from '@/lib/validators/post';
 import { POST_CATEGORY_STYLES, POST_CATEGORY_FILTER_LABELS } from '@/components/post-form/category-picker';
 
-export function FeedFilterTabs({ activeCategory }: { activeCategory: PostCategory | null }) {
+export function FeedFilterTabs({ filters }: { filters: FeedFilters }) {
+  const activeCategory = filters.category;
+
   return (
     <nav aria-label="Filter posts by category" className="flex flex-wrap gap-2">
       <Link
-        href={buildFeedHref({ category: null })}
+        href={buildFeedHref(filters, { category: null })}
         aria-current={activeCategory === null ? 'page' : undefined}
         className={cn(
           'rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors',
@@ -26,7 +28,7 @@ export function FeedFilterTabs({ activeCategory }: { activeCategory: PostCategor
         return (
           <Link
             key={category}
-            href={buildFeedHref({ category })}
+            href={buildFeedHref(filters, { category })}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
               'rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors',
