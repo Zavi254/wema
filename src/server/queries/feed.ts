@@ -1,6 +1,7 @@
 import { db } from '@/lib/db';
+import type { Prisma } from '@/generated/prisma/client';
 import { isPregnancyStage } from '@/lib/validators/profile';
-import { isPostCategory, FEED_PAGE_SIZE, type FeedFilters } from '@/lib/validators/post';
+import { isPostCategory, FEED_PAGE_SIZE, type FeedFilters, type FeedSort } from '@/lib/validators/post';
 import type { PostCardPost } from '@/components/PostCard';
 
 export type FeedPost = {
@@ -14,11 +15,17 @@ export type FeedPage = {
   nextCursor: string | null;
 };
 
+const FEED_ORDER_BY: Record<FeedSort, Prisma.PostOrderByWithRelationInput[]> = {
+  newest: [{ createdAt: 'desc' }, { id: 'desc' }],
+  liked: [{ likesCount: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
+  discussed: [{ commentsCount: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
+};
+
 export async function getFeedPosts(
   viewerId: string,
   opts: { cursor: string | null } & FeedFilters,
 ): Promise<FeedPage> {
-  const { cursor, category, stage } = opts;
+  const { cursor, category, stage, sort } = opts;
 
   const rows = await db.post.findMany({
     where: {
@@ -26,7 +33,7 @@ export async function getFeedPosts(
       ...(category ? { category } : {}),
       ...(stage ? { authorStageAtPost: stage } : {}),
     },
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    orderBy: FEED_ORDER_BY[sort],
     take: FEED_PAGE_SIZE,
     ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
     select: {

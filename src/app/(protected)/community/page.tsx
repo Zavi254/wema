@@ -5,6 +5,7 @@ import { parseFeedFilters } from '@/lib/validators/post';
 import { PostComposerLink } from '@/components/feed/post-composer-link';
 import { FeedFilterTabs } from '@/components/feed/feed-filter-tabs';
 import { FeedStageFilter } from '@/components/feed/feed-stage-filter';
+import { FeedSortToggle } from '@/components/feed/feed-sort-toggle';
 import { FeedList } from '@/components/feed/feed-list';
 
 export default async function CommunityPage({
@@ -26,7 +27,10 @@ export default async function CommunityPage({
 
       <div className="flex flex-col gap-3">
         <FeedFilterTabs filters={filters} />
-        <FeedStageFilter filters={filters} />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <FeedStageFilter filters={filters} />
+          <FeedSortToggle filters={filters} />
+        </div>
       </div>
 
       {firstPage.items.length === 0 ? (
