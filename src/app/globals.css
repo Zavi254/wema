@@ -116,3 +116,7 @@
   --bn-font-family: var(--font-sans);
   --bn-shadow-medium: none;
 }
+
+.bn-editor {
+  padding-inline: 0;
+}

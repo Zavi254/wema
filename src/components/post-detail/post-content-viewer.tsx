@@ -13,7 +13,7 @@ export function PostContentViewer({ content }: { content: unknown }) {
   });
 
   return (
-    <div className="[&_.bn-editor]:px-0 [&_.bn-editor]:py-0 [&_.bn-block-content]:text-center">
+    <div>
       <BlockNoteView
         editor={editor}
         editable={false}
