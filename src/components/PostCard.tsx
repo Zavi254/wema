@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
-import { Heart, MessageCircle, Bookmark } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { JourneyBadge } from '@/components/JourneyBadge';
+import { EngagementBar } from '@/components/EngagementBar';
 import { POST_CATEGORY_STYLES, POST_CATEGORY_LABELS } from '@/components/post-form/category-picker';
-import { cn, initials } from '@/lib/utils';
+import { initials } from '@/lib/utils';
 import type { PregnancyStage } from '@/lib/validators/profile';
 import type { PostCategory } from '@/lib/validators/post';
 
@@ -96,44 +96,22 @@ export function PostCard({
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-border pt-3">
-        <div className="flex items-center gap-6">
-          <button
-            type="button"
-            aria-pressed={isLiked}
-            aria-label={isLiked ? 'Unlike post' : 'Like post'}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onLikeClick?.();
-            }}
-            className={cn(
-              'flex items-center gap-2 text-sm font-semibold',
-              isLiked ? 'text-primary' : 'text-muted-foreground hover:text-primary',
-            )}
-          >
-            <Heart size={18} className={isLiked ? 'fill-primary' : undefined} />
-            {post.likesCount}
-          </button>
-          <span className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MessageCircle size={18} />
-            {post.commentsCount}
-          </span>
-        </div>
-        <button
-          type="button"
-          aria-pressed={isBookmarked}
-          aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark post'}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            onBookmarkClick?.();
-          }}
-          className={cn(isBookmarked ? 'text-primary' : 'text-muted-foreground hover:text-primary')}
-        >
-          <Bookmark size={18} className={isBookmarked ? 'fill-primary' : undefined} />
-        </button>
-      </div>
+      <EngagementBar
+        likesCount={post.likesCount}
+        commentsCount={post.commentsCount}
+        isLiked={isLiked}
+        isBookmarked={isBookmarked}
+        onLikeClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onLikeClick?.();
+        }}
+        onBookmarkClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onBookmarkClick?.();
+        }}
+      />
 
       <p className="mt-3 text-xs text-muted-foreground">
         {formatDistanceToNow(post.createdAt, { addSuffix: true })}

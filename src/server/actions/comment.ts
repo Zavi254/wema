@@ -2,14 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import { treeifyError } from 'zod';
-import { Prisma } from '@/generated/prisma/client';
 import { getCurrentUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { createCommentSchema } from '@/lib/validators/post';
-
-function isRecordNotFoundError(error: unknown): boolean {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025';
-}
+import { isRecordNotFoundError } from '@/lib/prisma-errors';
 
 export async function createComment(input: unknown) {
   const user = await getCurrentUser();

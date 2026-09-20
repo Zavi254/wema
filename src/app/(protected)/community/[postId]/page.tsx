@@ -10,6 +10,7 @@ import { POST_CATEGORY_STYLES, POST_CATEGORY_LABELS } from '@/components/post-fo
 import { MedicalDisclaimer } from '@/components/MedicalDisclaimer';
 import { PostContentViewer } from '@/components/post-detail/post-content-viewer';
 import { PostImageGallery } from '@/components/post-detail/post-image-gallery';
+import { PostEngagementBar } from '@/components/post-detail/post-engagement-bar';
 import { CommentSection } from '@/components/post-detail/comment-section';
 import { initials } from '@/lib/utils';
 
@@ -20,7 +21,7 @@ export default async function PostDetailPage({
 }) {
   const user = await requireAuth();
   const { postId } = await params;
-  const post = await getPostById(postId);
+  const post = await getPostById(postId, user.id);
 
   if (!post) notFound();
 
@@ -78,6 +79,13 @@ export default async function PostDetailPage({
             ))}
           </div>
         )}
+
+        <PostEngagementBar
+          postId={post.id}
+          initialLikesCount={post.likesCount}
+          initialIsLiked={post.isLiked}
+          commentsCount={post.commentsCount}
+        />
 
         <p className="text-xs text-muted-foreground">
           {formatDistanceToNow(post.createdAt, { addSuffix: true })}

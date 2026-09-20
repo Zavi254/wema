@@ -18,7 +18,7 @@ export async function CommentSection({
   ]);
 
   return (
-    <section className="flex flex-col gap-6 rounded-xl border border-border bg-card p-6">
+    <section id="comments" className="flex flex-col gap-6 rounded-xl border border-border bg-card p-6">
       <h2 className="text-lg font-semibold text-foreground">Comments ({commentsCount})</h2>
       <NewCommentForm postId={postId} viewer={viewer} />
       <CommentList comments={comments} postId={postId} viewer={viewer} />

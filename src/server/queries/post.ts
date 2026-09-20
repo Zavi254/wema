@@ -22,9 +22,11 @@ export type PostDetail = {
     image: string | null;
     pregnancyStage: PregnancyStage | null;
   };
+  isLiked: boolean;
+  isBookmarked: boolean;
 };
 
-export async function getPostById(postId: string): Promise<PostDetail | null> {
+export async function getPostById(postId: string, viewerId: string): Promise<PostDetail | null> {
   const row = await db.post.findUnique({
     where: { id: postId, isPublished: true },
     select: {
@@ -51,6 +53,17 @@ export async function getPostById(postId: string): Promise<PostDetail | null> {
 
   if (!row || !isPostCategory(row.category)) return null;
 
+  const [like, bookmark] = await Promise.all([
+    db.like.findUnique({
+      where: { postId_userId: { postId: row.id, userId: viewerId } },
+      select: { id: true },
+    }),
+    db.bookmark.findUnique({
+      where: { postId_userId: { postId: row.id, userId: viewerId } },
+      select: { id: true },
+    }),
+  ]);
+
   return {
     id: row.id,
     title: row.title,
@@ -68,5 +81,7 @@ export async function getPostById(postId: string): Promise<PostDetail | null> {
       image: row.author.image,
       pregnancyStage: isPregnancyStage(row.author.pregnancyStage) ? row.author.pregnancyStage : null,
     },
+    isLiked: like !== null,
+    isBookmarked: bookmark !== null,
   };
 }

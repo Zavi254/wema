@@ -111,3 +111,10 @@ export const createCommentSchema = z
     parentId: z.string().min(1).nullable(),
   })
   .strict();
+
+export const toggleLikeSchema = z
+  .object({
+    postId: z.string().min(1),
+    liked: z.boolean(),
+  })
+  .strict();
