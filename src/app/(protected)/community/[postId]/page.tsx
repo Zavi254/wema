@@ -84,6 +84,7 @@ export default async function PostDetailPage({
           postId={post.id}
           initialLikesCount={post.likesCount}
           initialIsLiked={post.isLiked}
+          initialIsBookmarked={post.isBookmarked}
           commentsCount={post.commentsCount}
         />
 

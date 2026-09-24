@@ -118,3 +118,10 @@ export const toggleLikeSchema = z
     liked: z.boolean(),
   })
   .strict();
+
+export const toggleBookmarkSchema = z
+  .object({
+    postId: z.string().min(1),
+    bookmarked: z.boolean(),
+  })
+  .strict();
