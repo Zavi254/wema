@@ -119,7 +119,7 @@ export async function getProfileForViewer(
       isPrivate: true,
       isDeleted: true,
       createdAt: true,
-      _count: { select: { posts: true, comments: true } },
+      _count: { select: { posts: { where: { isPublished: true } }, comments: true } },
     },
   });
 

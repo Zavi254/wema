@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
+import Link from 'next/link';
 import { useInfiniteQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import type { InfiniteData } from '@tanstack/react-query';
-import { Loader2 } from 'lucide-react';
+import { Loader2, MessagesSquare, SearchX } from 'lucide-react';
 import { toast } from 'sonner';
 import { PostCard } from '@/components/PostCard';
-import { Skeleton } from '@/components/ui/skeleton';
+import { buttonVariants } from '@/components/ui/button';
+import { PostCardSkeleton } from '@/components/feed/post-card-skeleton';
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
 import { useLikePostMutation } from '@/hooks/use-like-post-mutation';
 import { loadFeedPage } from '@/server/actions/feed';
@@ -107,23 +109,60 @@ export function FeedList({
     return (
       <div className="flex flex-col gap-4">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6">
-            <Skeleton className="h-10 w-10 rounded-full" />
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-4 w-full" />
-          </div>
+          <PostCardSkeleton key={i} />
         ))}
       </div>
     );
   }
 
   if (posts.length === 0) {
+    const isFiltered = filters.category !== null || filters.stage !== null || filters.search !== null;
+
+    if (!isFiltered) {
+      return (
+        <div
+          className="flex flex-col items-center gap-4 rounded-xl border border-border bg-card px-6 py-14 text-center"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="flex size-12 items-center justify-center rounded-full bg-muted text-border-strong">
+            <MessagesSquare size={24} />
+          </div>
+          <div className="flex flex-col gap-1">
+            <p className="text-lg font-semibold text-foreground">No posts yet</p>
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Be the first to share something — a question, an update, or just how you&apos;re
+              doing today.
+            </p>
+          </div>
+          <Link href="/community/new" className={buttonVariants({ variant: 'outline', size: 'md' })}>
+            Start a post
+          </Link>
+        </div>
+      );
+    }
+
     return (
-      <p className="py-16 text-center text-sm text-muted-foreground" role="status" aria-live="polite">
-        {filters.search
-          ? `No posts match "${filters.search}" — try a different search or clear your filters.`
-          : 'No posts here yet — try a different filter, or be the first to share something.'}
-      </p>
+      <div
+        className="flex flex-col items-center gap-4 rounded-xl border border-border bg-card px-6 py-14 text-center"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="flex size-12 items-center justify-center rounded-full bg-muted text-border-strong">
+          <SearchX size={24} />
+        </div>
+        <div className="flex flex-col gap-1">
+          <p className="text-lg font-semibold text-foreground">No matches</p>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            {filters.search
+              ? `No posts match "${filters.search}". Try a different word, or clear your filters to see everything.`
+              : 'Nothing matches these filters right now. Try a different combination, or clear them to see the full feed.'}
+          </p>
+        </div>
+        <Link href="/community" className={buttonVariants({ variant: 'outline', size: 'md' })}>
+          Clear filters
+        </Link>
+      </div>
     );
   }
 

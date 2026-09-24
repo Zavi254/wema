@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
+import { useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Block } from '@blocknote/core';
@@ -10,7 +11,8 @@ import { PostEditor } from '@/components/post-form/post-editor';
 import { CategoryPicker } from '@/components/post-form/category-picker';
 import { TagInput } from '@/components/post-form/tag-input';
 import { ImageUploadGrid } from '@/components/post-form/image-upload-grid';
-import { createPost } from '@/server/actions/post';
+import { createPost, updatePost } from '@/server/actions/post';
+import { extractPlainText } from '@/lib/blocknote-text';
 import {
   TITLE_MAX_LENGTH,
   TITLE_MIN_LENGTH,
@@ -18,49 +20,83 @@ import {
   type PostCategory,
 } from '@/lib/validators/post';
 
-export function CreatePostForm() {
-  const [title, setTitle] = useState('');
-  const [category, setCategory] = useState<PostCategory | null>(null);
-  const [content, setContent] = useState<Block[]>([]);
-  const [contentText, setContentText] = useState('');
-  const [tags, setTags] = useState<string[]>([]);
-  const [imageUrls, setImageUrls] = useState<string[]>([]);
+export type PostFormValues = {
+  title: string;
+  category: PostCategory;
+  content: Block[];
+  tags: string[];
+  imageUrls: string[];
+};
+
+type PostFormProps =
+  | { mode: 'create' }
+  | { mode: 'edit'; postId: string; initialValues: PostFormValues };
+
+export function PostForm(props: PostFormProps) {
+  const initialValues = props.mode === 'edit' ? props.initialValues : undefined;
+
+  const [title, setTitle] = useState(initialValues?.title ?? '');
+  const [category, setCategory] = useState<PostCategory | null>(initialValues?.category ?? null);
+  const [content, setContent] = useState<Block[]>(initialValues?.content ?? []);
+  const [contentText, setContentText] = useState(() =>
+    initialValues ? extractPlainText(initialValues.content) : '',
+  );
+  const [tags, setTags] = useState<string[]>(initialValues?.tags ?? []);
+  const [imageUrls, setImageUrls] = useState<string[]>(initialValues?.imageUrls ?? []);
   const [isPending, startTransition] = useTransition();
+  const queryClient = useQueryClient();
 
   const canPublish =
     title.trim().length >= TITLE_MIN_LENGTH &&
     category !== null &&
     contentText.length >= CONTENT_MIN_LENGTH;
 
-  function handlePublish() {
+  function handleSubmit() {
     if (!canPublish || isPending) return;
 
+    queryClient.removeQueries({ queryKey: ['feed'] });
+    queryClient.removeQueries({ queryKey: ['saved'] });
+
+    const payload = { title: title.trim(), content, contentText, category, tags, imageUrls };
+
     startTransition(async () => {
-      const result = await createPost({
-        title: title.trim(),
-        content,
-        contentText,
-        category,
-        tags,
-        imageUrls,
-      });
+      const result =
+        props.mode === 'edit'
+          ? await updatePost({ postId: props.postId, ...payload })
+          : await createPost(payload);
 
       if (result?.error) {
-        toast.error(typeof result.error === 'string' ? result.error : 'Could not publish your post');
+        toast.error(
+          typeof result.error === 'string'
+            ? result.error
+            : props.mode === 'edit'
+              ? 'Could not save your changes'
+              : 'Could not publish your post',
+        );
       }
     });
   }
 
+  const backHref = props.mode === 'edit' ? `/community/${props.postId}` : '/community';
+  const heading = props.mode === 'edit' ? 'Edit Post' : 'Create Post';
+  const submitLabel = isPending
+    ? props.mode === 'edit'
+      ? 'Saving...'
+      : 'Publishing...'
+    : props.mode === 'edit'
+      ? 'Save'
+      : 'Publish';
+
   return (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-6 px-4 py-6">
       <div className="flex items-center justify-between">
-        <Link href="/community" className="flex items-center gap-2 text-sm text-muted-foreground hover:opacity-80">
+        <Link href={backHref} className="flex items-center gap-2 text-sm text-muted-foreground hover:opacity-80">
           <ArrowLeft size={18} />
           <span className="hidden sm:inline">Back</span>
         </Link>
-        <h1 className="text-xl font-semibold text-foreground">Create Post</h1>
-        <Button onClick={handlePublish} disabled={!canPublish || isPending}>
-          {isPending ? 'Publishing...' : 'Publish'}
+        <h1 className="text-xl font-semibold text-foreground">{heading}</h1>
+        <Button onClick={handleSubmit} disabled={!canPublish || isPending}>
+          {submitLabel}
         </Button>
       </div>
 
@@ -91,6 +127,7 @@ export function CreatePostForm() {
             Content
           </label>
           <PostEditor
+            initialContent={initialValues?.content}
             onChange={(blocks, text) => {
               setContent(blocks);
               setContentText(text);

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PREGNANCY_STAGES, isPregnancyStage, type PregnancyStage } from '@/lib/validators/profile';
+import { postEditorSchema } from '@/lib/blocknote-schema';
 
 export const POST_CATEGORIES = ['question', 'experience', 'tip', 'support'] as const;
 export type PostCategory = (typeof POST_CATEGORIES)[number];
@@ -82,22 +83,43 @@ export const postTagSchema = z
   .max(MAX_TAG_LENGTH)
   .transform((tag) => tag.toLowerCase());
 
-export const createPostSchema = z
-  .object({
-    title: z.string().trim().min(TITLE_MIN_LENGTH).max(TITLE_MAX_LENGTH),
-    content: z.array(z.record(z.string(), z.unknown())),
-    contentText: z.string().min(CONTENT_MIN_LENGTH),
-    category: z.enum(POST_CATEGORIES),
-    tags: z
-      .array(postTagSchema)
-      .max(MAX_TAGS)
-      .superRefine((tags, ctx) => {
-        if (new Set(tags).size !== tags.length) {
-          ctx.addIssue({ code: 'custom', message: 'Duplicate tags are not allowed' });
-        }
-      }),
-    imageUrls: z.array(z.string()).max(MAX_POST_IMAGES),
-  })
+const ALLOWED_BLOCK_TYPES = new Set(Object.keys(postEditorSchema.blockSpecs));
+
+const blockSchema: z.ZodType<Record<string, unknown>> = z.lazy(() =>
+  z.looseObject({
+    type: z.string().refine((type) => ALLOWED_BLOCK_TYPES.has(type), {
+      message: 'Unsupported block type',
+    }),
+    children: z.array(blockSchema).optional(),
+  }),
+);
+
+const postContentSchema = z.array(blockSchema);
+
+const postFieldsShape = {
+  title: z.string().trim().min(TITLE_MIN_LENGTH).max(TITLE_MAX_LENGTH),
+  content: postContentSchema,
+  contentText: z.string().min(CONTENT_MIN_LENGTH),
+  category: z.enum(POST_CATEGORIES),
+  tags: z
+    .array(postTagSchema)
+    .max(MAX_TAGS)
+    .superRefine((tags, ctx) => {
+      if (new Set(tags).size !== tags.length) {
+        ctx.addIssue({ code: 'custom', message: 'Duplicate tags are not allowed' });
+      }
+    }),
+  imageUrls: z.array(z.string()).max(MAX_POST_IMAGES),
+};
+
+export const createPostSchema = z.object(postFieldsShape).strict();
+
+export const updatePostSchema = z
+  .object({ postId: z.string().min(1), ...postFieldsShape })
+  .strict();
+
+export const deletePostSchema = z
+  .object({ postId: z.string().min(1) })
   .strict();
 
 export const COMMENT_MIN_LENGTH = 1;

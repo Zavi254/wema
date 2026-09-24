@@ -1,5 +1,5 @@
-import { CreatePostForm } from '@/components/post-form/create-post-form';
+import { PostForm } from '@/components/post-form/post-form';
 
 export default function CreatePostPage() {
-  return <CreatePostForm />;
+  return <PostForm mode="create" />;
 }

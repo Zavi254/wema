@@ -11,6 +11,7 @@ import { MedicalDisclaimer } from '@/components/MedicalDisclaimer';
 import { PostContentViewer } from '@/components/post-detail/post-content-viewer';
 import { PostImageGallery } from '@/components/post-detail/post-image-gallery';
 import { PostEngagementBar } from '@/components/post-detail/post-engagement-bar';
+import { PostAuthorMenu } from '@/components/post-detail/post-author-menu';
 import { CommentSection } from '@/components/post-detail/comment-section';
 import { initials } from '@/lib/utils';
 
@@ -26,6 +27,8 @@ export default async function PostDetailPage({
   if (!post) notFound();
 
   const categoryStyle = POST_CATEGORY_STYLES[post.category];
+  const isOwner = post.authorId === user.id;
+  const wasEditedAfterEngagement = post.commentsCount > 0 && post.updatedAt > post.createdAt;
 
   return (
     <main className="mx-auto flex w-full max-w-[680px] flex-col gap-4 p-4">
@@ -53,12 +56,15 @@ export default async function PostDetailPage({
               )}
             </div>
           </div>
-          <span
-            className="shrink-0 rounded-lg px-3 py-1 text-xs font-bold"
-            style={{ backgroundColor: categoryStyle.bg, color: categoryStyle.text }}
-          >
-            {POST_CATEGORY_LABELS[post.category].toUpperCase()}
-          </span>
+          <div className="flex shrink-0 items-center gap-2">
+            <span
+              className="rounded-lg px-3 py-1 text-xs font-bold"
+              style={{ backgroundColor: categoryStyle.bg, color: categoryStyle.text }}
+            >
+              {POST_CATEGORY_LABELS[post.category].toUpperCase()}
+            </span>
+            {isOwner && <PostAuthorMenu postId={post.id} />}
+          </div>
         </div>
 
         <h1 className="text-xl font-semibold leading-snug text-foreground">{post.title}</h1>
@@ -90,6 +96,7 @@ export default async function PostDetailPage({
 
         <p className="text-xs text-muted-foreground">
           {formatDistanceToNow(post.createdAt, { addSuffix: true })}
+          {wasEditedAfterEngagement && ` · Edited ${formatDistanceToNow(post.updatedAt, { addSuffix: true })}`}
         </p>
       </article>
 

@@ -16,6 +16,7 @@ export type PostDetail = {
   likesCount: number;
   commentsCount: number;
   createdAt: Date;
+  updatedAt: Date;
   authorId: string;
   author: {
     displayAlias: string;
@@ -40,6 +41,7 @@ export async function getPostById(postId: string, viewerId: string): Promise<Pos
       likesCount: true,
       commentsCount: true,
       createdAt: true,
+      updatedAt: true,
       authorId: true,
       author: {
         select: {
@@ -75,6 +77,7 @@ export async function getPostById(postId: string, viewerId: string): Promise<Pos
     likesCount: row.likesCount,
     commentsCount: row.commentsCount,
     createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
     authorId: row.authorId,
     author: {
       displayAlias: row.author.displayAlias ?? 'Member',
@@ -83,5 +86,36 @@ export async function getPostById(postId: string, viewerId: string): Promise<Pos
     },
     isLiked: like !== null,
     isBookmarked: bookmark !== null,
+  };
+}
+
+export type OwnPostForEdit = {
+  title: string;
+  category: PostCategory;
+  content: Prisma.JsonValue;
+  tags: string[];
+  imageUrls: string[];
+};
+
+export async function getOwnPostForEdit(postId: string, userId: string): Promise<OwnPostForEdit | null> {
+  const row = await db.post.findUnique({
+    where: { id: postId, authorId: userId, isPublished: true },
+    select: {
+      title: true,
+      category: true,
+      content: true,
+      tags: true,
+      imageUrls: true,
+    },
+  });
+
+  if (!row || !isPostCategory(row.category)) return null;
+
+  return {
+    title: row.title,
+    category: row.category,
+    content: row.content,
+    tags: row.tags,
+    imageUrls: row.imageUrls,
   };
 }

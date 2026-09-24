@@ -10,12 +10,16 @@ import { extractPlainText } from '@/lib/blocknote-text';
 import { CONTENT_MIN_LENGTH } from '@/lib/validators/post';
 
 export function PostEditor({
+  initialContent,
   onChange,
 }: {
+  initialContent?: Block[];
   onChange: (content: Block[], contentText: string) => void;
 }) {
-  const editor = useCreateBlockNote({ schema: postEditorSchema });
-  const charCount = useRef(0);
+  const editor = useCreateBlockNote({
+    schema: postEditorSchema,
+    initialContent: initialContent && initialContent.length > 0 ? initialContent : undefined,
+  });
   const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
@@ -26,7 +30,6 @@ export function PostEditor({
     clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       const text = extractPlainText(editor.document);
-      charCount.current = text.length;
       onChange(editor.document, text);
     }, 200);
   }
