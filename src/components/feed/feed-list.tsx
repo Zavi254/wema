@@ -8,50 +8,15 @@ import { toast } from 'sonner';
 import { PostCard } from '@/components/PostCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
+import { useLikePostMutation } from '@/hooks/use-like-post-mutation';
 import { loadFeedPage } from '@/server/actions/feed';
-import { toggleLike } from '@/server/actions/like';
 import { toggleBookmark } from '@/server/actions/bookmark';
-import type { FeedPage, FeedPost } from '@/server/queries/feed';
+import { findListedPost, patchListedPost } from '@/lib/post-list-cache';
+import type { FeedPage } from '@/server/queries/feed';
 import type { FeedFilters } from '@/lib/validators/post';
 
 function filtersEqual(a: FeedFilters, b: FeedFilters): boolean {
   return a.category === b.category && a.stage === b.stage && a.sort === b.sort && a.search === b.search;
-}
-
-type FeedPostPatch = Partial<Pick<FeedPost, 'isLiked' | 'isBookmarked'>> & { likesCount?: number };
-
-function findFeedPost(
-  data: InfiniteData<FeedPage> | undefined,
-  postId: string,
-): FeedPost | undefined {
-  return data?.pages.flatMap((page) => page.items).find((item) => item.post.id === postId);
-}
-
-function patchFeedPost(
-  data: InfiniteData<FeedPage> | undefined,
-  postId: string,
-  patch: FeedPostPatch,
-): InfiniteData<FeedPage> | undefined {
-  if (!data) return data;
-  return {
-    ...data,
-    pages: data.pages.map((page) => ({
-      ...page,
-      items: page.items.map((item) =>
-        item.post.id === postId
-          ? {
-              ...item,
-              ...(patch.isLiked !== undefined && { isLiked: patch.isLiked }),
-              ...(patch.isBookmarked !== undefined && { isBookmarked: patch.isBookmarked }),
-              post:
-                patch.likesCount !== undefined
-                  ? { ...item.post, likesCount: patch.likesCount }
-                  : item.post,
-            }
-          : item,
-      ),
-    })),
-  };
 }
 
 export function FeedList({
@@ -90,45 +55,7 @@ export function FeedList({
     placeholderData: keepPreviousData,
   });
 
-  const likeMutation = useMutation({
-    mutationFn: async (vars: { postId: string; liked: boolean }) => {
-      const result = await toggleLike(vars);
-      if ('error' in result) {
-        throw new Error(typeof result.error === 'string' ? result.error : 'Could not update your like');
-      }
-      return result.data;
-    },
-    onMutate: async (vars) => {
-      await queryClient.cancelQueries({ queryKey });
-      const current = findFeedPost(queryClient.getQueryData<InfiniteData<FeedPage>>(queryKey), vars.postId);
-      const previousLiked = current?.isLiked ?? false;
-      const previousCount = current?.post.likesCount ?? 0;
-      queryClient.setQueryData<InfiniteData<FeedPage>>(queryKey, (old) =>
-        patchFeedPost(old, vars.postId, {
-          isLiked: vars.liked,
-          likesCount: previousCount + (vars.liked ? 1 : -1),
-        }),
-      );
-      return { postId: vars.postId, previousLiked, previousCount };
-    },
-    onError: (_err, _vars, context) => {
-      if (context) {
-        queryClient.setQueryData<InfiniteData<FeedPage>>(queryKey, (old) =>
-          patchFeedPost(old, context.postId, {
-            isLiked: context.previousLiked,
-            likesCount: context.previousCount,
-          }),
-        );
-      }
-      toast.error('Could not update your like');
-    },
-    onSuccess: (data, vars) => {
-      if (!data) return;
-      queryClient.setQueryData<InfiniteData<FeedPage>>(queryKey, (old) =>
-        patchFeedPost(old, vars.postId, { isLiked: data.isLiked, likesCount: data.likesCount }),
-      );
-    },
-  });
+  const likeMutation = useLikePostMutation(queryKey, [['saved']]);
 
   const bookmarkMutation = useMutation({
     mutationFn: async (vars: { postId: string; bookmarked: boolean }) => {
@@ -142,17 +69,17 @@ export function FeedList({
     },
     onMutate: async (vars) => {
       await queryClient.cancelQueries({ queryKey });
-      const current = findFeedPost(queryClient.getQueryData<InfiniteData<FeedPage>>(queryKey), vars.postId);
+      const current = findListedPost(queryClient.getQueryData<InfiniteData<FeedPage>>(queryKey), vars.postId);
       const previousBookmarked = current?.isBookmarked ?? false;
       queryClient.setQueryData<InfiniteData<FeedPage>>(queryKey, (old) =>
-        patchFeedPost(old, vars.postId, { isBookmarked: vars.bookmarked }),
+        patchListedPost(old, vars.postId, { isBookmarked: vars.bookmarked }),
       );
       return { postId: vars.postId, previousBookmarked };
     },
     onError: (_err, _vars, context) => {
       if (context) {
         queryClient.setQueryData<InfiniteData<FeedPage>>(queryKey, (old) =>
-          patchFeedPost(old, context.postId, { isBookmarked: context.previousBookmarked }),
+          patchListedPost(old, context.postId, { isBookmarked: context.previousBookmarked }),
         );
       }
       toast.error('Could not update your bookmark');
@@ -160,8 +87,11 @@ export function FeedList({
     onSuccess: (data, vars) => {
       if (!data) return;
       queryClient.setQueryData<InfiniteData<FeedPage>>(queryKey, (old) =>
-        patchFeedPost(old, vars.postId, { isBookmarked: data.isBookmarked }),
+        patchListedPost(old, vars.postId, { isBookmarked: data.isBookmarked }),
       );
+    },
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['saved'] });
     },
   });
 

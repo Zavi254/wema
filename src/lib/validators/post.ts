@@ -125,3 +125,32 @@ export const toggleBookmarkSchema = z
     bookmarked: z.boolean(),
   })
   .strict();
+
+export const SAVED_PAGE_SIZE = 10;
+
+export const savedPageSchema = z
+  .object({
+    cursor: z.string().max(120).nullable(),
+  })
+  .strict();
+
+export function encodeSavedCursor(createdAt: Date, id: string): string {
+  return Buffer.from(`${createdAt.toISOString()}|${id}`, 'utf8').toString('base64url');
+}
+
+export function decodeSavedCursor(cursor: string): { createdAt: Date; id: string } | null {
+  let decoded: string;
+  try {
+    decoded = Buffer.from(cursor, 'base64url').toString('utf8');
+  } catch {
+    return null;
+  }
+  const separatorIndex = decoded.indexOf('|');
+  if (separatorIndex === -1) return null;
+  const isoDate = decoded.slice(0, separatorIndex);
+  const id = decoded.slice(separatorIndex + 1);
+  if (!id) return null;
+  const createdAt = new Date(isoDate);
+  if (Number.isNaN(createdAt.getTime())) return null;
+  return { createdAt, id };
+}
