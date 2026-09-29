@@ -1,6 +1,6 @@
-# MamaCircle
+# Wema
 
-Fertility and pregnancy peer support community platform for African diaspora women globally.
+Fertility and pregnancy peer support community platform for women globally.
 
 Private repository — internal project, not open source.
 

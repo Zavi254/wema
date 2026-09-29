@@ -14,7 +14,7 @@ export default function Home() {
       {/* Top nav */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4">
-          <span className="text-xl font-bold text-primary">MamaCircle</span>
+          <span className="text-xl font-bold text-primary">Wema</span>
           <div className="flex items-center gap-3">
             <Link href="/sign-in" className={buttonVariants({ variant: 'ghost', size: 'md' })}>
               Log in
@@ -154,7 +154,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1280px] px-4">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <span className="text-xl font-bold text-primary">MamaCircle</span>
+              <span className="text-xl font-bold text-primary">Wema</span>
               <p className="mt-3 max-w-xs text-sm text-muted-foreground">
                 A safe space for your journey. Connecting women through pregnancy, fertility, and
                 beyond.

@@ -55,7 +55,7 @@
 }
 
 /*
- * MamaCircle design system (see .claude/agents/UX-DESIGNER.md).
+ * Wema design system (see .claude/agents/UX-DESIGNER.md).
  * Light theme only — Stitch's design system has no dark-mode palette.
  */
 :root {
@@ -65,16 +65,16 @@
   --card-foreground: #1A1A2E;
   --popover: #FFFFFF;
   --popover-foreground: #1A1A2E;
-  --primary: #D14D72;
+  --primary: #7C3AED;
   --primary-foreground: #FFFFFF;
-  --secondary: #FDE8EF;
-  --secondary-foreground: #D14D72;
+  --secondary: #F3E8FF;
+  --secondary-foreground: #7C3AED;
   --tertiary: #008F3B;
   --tertiary-foreground: #FFFFFF;
   --muted: #F5F5F0;
   --muted-foreground: #4A4A5A;
-  --accent: #FFF5F8;
-  --accent-foreground: #D14D72;
+  --accent: #F5F0FF;
+  --accent-foreground: #7C3AED;
   --destructive: #EF4444;
   --success: #22C55E;
   --warning: #F59E0B;
@@ -82,17 +82,17 @@
   --border: #E8E5E0;
   --border-strong: #D4D0CA;
   --input: #E8E5E0;
-  --ring: #D14D72;
+  --ring: #7C3AED;
   --surface-raised: #F5F5F0;
   --radius: 0.5rem;
   --sidebar: #F5F5F0;
   --sidebar-foreground: #1A1A2E;
-  --sidebar-primary: #D14D72;
+  --sidebar-primary: #7C3AED;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #FDE8EF;
-  --sidebar-accent-foreground: #D14D72;
+  --sidebar-accent: #F3E8FF;
+  --sidebar-accent-foreground: #7C3AED;
   --sidebar-border: #E8E5E0;
-  --sidebar-ring: #D14D72;
+  --sidebar-ring: #7C3AED;
 }
 
 @layer base {

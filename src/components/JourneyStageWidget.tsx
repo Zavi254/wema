@@ -29,10 +29,10 @@ const VARIANT_STYLES: Record<
     icon: Stethoscope,
     iconColor: '#BE185D',
   },
-  // Pregnant intentionally stays white/bg-card so the coral ring is the
-  // focal point, not the card background — the one variant that departs
+  // Pregnant intentionally stays white/bg-card so the primary-colour ring is
+  // the focal point, not the card background — the one variant that departs
   // from the tinted-card pattern the other 4 share.
-  pregnant: { bg: '#FFFFFF', border: '#E8E5E0', icon: Heart, iconColor: '#D14D72' },
+  pregnant: { bg: '#FFFFFF', border: '#E8E5E0', icon: Heart, iconColor: 'var(--primary)' },
   postpartum: { bg: '#FEF9C3', border: '#FDE047', icon: Sparkles, iconColor: '#A16207' },
   supporter: { bg: '#E0F2FE', border: '#7DD3FC', icon: Users, iconColor: '#0369A1' },
 };

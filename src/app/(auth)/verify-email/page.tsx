@@ -45,7 +45,7 @@ function VerifyEmailContent() {
     <main className="flex w-full max-w-[420px] flex-col items-center rounded-xl border border-border bg-card p-8 text-center">
       <div className="mb-6 flex items-center gap-2">
         <span className="text-xl font-semibold text-primary">🌸</span>
-        <span className="text-xl font-semibold text-primary">MamaCircle</span>
+        <span className="text-xl font-semibold text-primary">Wema</span>
       </div>
 
       <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-secondary">

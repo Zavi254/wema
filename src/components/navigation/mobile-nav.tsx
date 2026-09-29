@@ -22,7 +22,7 @@ export function MobileTopBar() {
         <Menu />
         <span className="sr-only">Open navigation</span>
       </Button>
-      <span className="text-lg font-bold text-primary">MamaCircle</span>
+      <span className="text-lg font-bold text-primary">Wema</span>
     </header>
   );
 }

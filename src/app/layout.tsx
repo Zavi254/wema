@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'MamaCircle',
+  title: 'Wema',
   description:
-    'A fertility and pregnancy peer support community for African diaspora women.',
+    'The only platform combining fertility and pregnancy health tracking with a real peer support community — for women navigating this journey without nearby family or community to lean on.',
 };
 
 export default function RootLayout({

@@ -14,7 +14,7 @@ export function AppSidebar({ userId, user }: { userId: string; user: SidebarUser
       <SidebarHeader>
         <div className="flex items-center gap-2 px-2 py-2 group-data-[collapsible=icon]:justify-center">
           <span className="text-xl font-bold text-primary group-data-[collapsible=icon]:hidden">
-            MamaCircle
+            Wema
           </span>
         </div>
 

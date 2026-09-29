@@ -49,7 +49,7 @@ export default function SignUpPage() {
     }
 
     posthog.capture('sign_up_email_submitted');
-    toast.success('Welcome to MamaCircle! Check your email to verify your account.');
+    toast.success('Welcome to Wema! Check your email to verify your account.');
     router.push(`/verify-email?email=${encodeURIComponent(email)}`);
   }
 
@@ -63,11 +63,11 @@ export default function SignUpPage() {
       <main className="w-full max-w-[420px] rounded-xl border border-border bg-card p-8 text-center">
         <div className="mb-6 flex items-center justify-center gap-1">
           <span className="text-xl font-semibold text-primary">🌸</span>
-          <span className="text-xl font-semibold text-primary">MamaCircle</span>
+          <span className="text-xl font-semibold text-primary">Wema</span>
         </div>
 
         <header className="mb-8">
-          <h1 className="mb-1 text-xl font-semibold text-foreground">Join MamaCircle</h1>
+          <h1 className="mb-1 text-xl font-semibold text-foreground">Join Wema</h1>
           <p className="text-sm text-muted-foreground">
             Connect with women who understand your journey
           </p>

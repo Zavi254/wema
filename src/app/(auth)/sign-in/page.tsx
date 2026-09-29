@@ -60,7 +60,7 @@ export default function SignInPage() {
       <main className="flex w-full max-w-[420px] flex-col items-center rounded-xl border border-border bg-card p-8">
         <div className="mb-6 flex items-center gap-2">
           <span className="text-xl font-semibold text-primary">🌸</span>
-          <span className="text-xl font-semibold text-primary">MamaCircle</span>
+          <span className="text-xl font-semibold text-primary">Wema</span>
         </div>
 
         <div className="mb-8 text-center">
@@ -153,7 +153,7 @@ export default function SignInPage() {
 
         <div className="mt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            New to MamaCircle?{' '}
+            New to Wema?{' '}
             <Link href="/sign-up" className="font-semibold text-primary hover:underline">
               Create an account
             </Link>

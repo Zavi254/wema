@@ -66,6 +66,8 @@ const RESERVED_ALIASES = [
   'admin',
   'administrator',
   'mamacircle',
+  'wema',
+  'wemahealth',
   'moderator',
   'mod',
   'support',

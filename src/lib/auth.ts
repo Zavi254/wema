@@ -24,7 +24,7 @@ export const auth = betterAuth({
       await getResend().emails.send({
         from: process.env.RESEND_FROM_EMAIL as string,
         to: user.email,
-        subject: 'Reset your MamaCircle password',
+        subject: 'Reset your Wema password',
         html: `<p>Click the link below to reset your password:</p><p><a href="${url}">${url}</a></p>`,
       });
     },
@@ -34,8 +34,8 @@ export const auth = betterAuth({
       await getResend().emails.send({
         from: process.env.RESEND_FROM_EMAIL as string,
         to: user.email,
-        subject: 'Verify your MamaCircle email',
-        html: `<p>Welcome to MamaCircle! Click the link below to verify your email:</p><p><a href="${url}">${url}</a></p>`,
+        subject: 'Verify your Wema email',
+        html: `<p>Welcome to Wema! Click the link below to verify your email:</p><p><a href="${url}">${url}</a></p>`,
       });
     },
     sendOnSignIn: true,
@@ -49,6 +49,11 @@ export const auth = betterAuth({
   },
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.NEXT_PUBLIC_APP_URL,
+  trustedOrigins: [
+    'https://www.wema.health',
+    'https://wema.health',
+    'https://mamacircle.vercel.app',
+  ],
 });
 
 // Wrapped in React's cache() so multiple calls within the same request

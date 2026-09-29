@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
       <main className="flex w-full max-w-[420px] flex-col items-center rounded-xl border border-border bg-card p-8 text-center">
         <div className="mb-6 flex items-center gap-2">
           <span className="text-xl font-semibold text-primary">🌸</span>
-          <span className="text-xl font-semibold text-primary">MamaCircle</span>
+          <span className="text-xl font-semibold text-primary">Wema</span>
         </div>
 
         {isSent ? (
