@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
-  initialOnboardingState,
+  createInitialOnboardingState,
   onboardingReducer,
 } from '@/components/profile-form/onboarding-state';
 import { StepOne } from '@/components/profile-form/step-one';
@@ -23,9 +23,19 @@ const STEP_COMPONENTS = { 1: StepOne, 2: StepTwo, 3: StepThree } as const;
 // searchParam-only changes (same position in the render tree). If
 // /onboarding/page.tsx ever splits into per-step route segments, that
 // guarantee breaks and this needs to move to a layout-level provider.
-export function OnboardingFlow({ step }: { step: 1 | 2 | 3 }) {
+export function OnboardingFlow({
+  step,
+  initialName,
+}: {
+  step: 1 | 2 | 3;
+  initialName: string;
+}) {
   const router = useRouter();
-  const [state, dispatch] = useReducer(onboardingReducer, initialOnboardingState);
+  const [state, dispatch] = useReducer(
+    onboardingReducer,
+    initialName,
+    (name) => createInitialOnboardingState({ name }),
+  );
   const [isSubmitting, startTransition] = useTransition();
 
   const StepComponent = STEP_COMPONENTS[step];

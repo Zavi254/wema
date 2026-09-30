@@ -18,5 +18,5 @@ export default async function OnboardingPage({
   const { step: rawStep } = await searchParams;
   const step = clampStep(rawStep);
 
-  return <OnboardingFlow step={step} />;
+  return <OnboardingFlow step={step} initialName={user.name} />;
 }

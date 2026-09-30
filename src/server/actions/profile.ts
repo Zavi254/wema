@@ -52,7 +52,7 @@ export async function completeOnboarding(input: unknown) {
         displayAlias: data.displayAlias,
         displayAliasLower: data.displayAlias.toLowerCase(),
         bio: data.bio || null,
-        ...(data.avatarUrl !== null && { image: data.avatarUrl }),
+        image: data.avatarUrl,
         pregnancyStage: data.pregnancyStage,
         dueDate: data.dueDate ? new Date(`${data.dueDate}T00:00:00Z`) : null,
         treatmentType: data.treatmentType,

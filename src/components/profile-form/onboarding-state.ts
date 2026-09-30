@@ -29,6 +29,10 @@ export const initialOnboardingState: OnboardingFormState = {
   interests: [],
 };
 
+export function createInitialOnboardingState(prefill: { name: string }): OnboardingFormState {
+  return { ...initialOnboardingState, name: prefill.name };
+}
+
 export type OnboardingAction =
   | { type: 'SET_NAME'; name: string }
   | { type: 'SET_DISPLAY_ALIAS'; displayAlias: string }
