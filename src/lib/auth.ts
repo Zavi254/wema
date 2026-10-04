@@ -53,13 +53,10 @@ export const auth = betterAuth({
     'https://www.wema.health',
     'https://wema.health',
     'https://mamacircle.vercel.app',
+    'https://mamacircle-*-lyle-technologies.vercel.app',
   ],
 });
 
-// Wrapped in React's cache() so multiple calls within the same request
-// (e.g. requireAuth() in a page plus a separate call in a layout) share
-// one session lookup instead of each hitting the DB — per-request only,
-// never leaks across requests/users.
 export const getCurrentUser = cache(async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
