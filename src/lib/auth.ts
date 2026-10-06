@@ -52,7 +52,7 @@ export const auth = betterAuth({
   trustedOrigins: [
     'https://www.wema.health',
     'https://wema.health',
-    'https://mamacircle.vercel.app',
+    'https://wema.vercel.app',
     'https://mamacircle-*-lyle-technologies.vercel.app',
   ],
 });
