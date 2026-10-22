@@ -25,6 +25,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Messages', href: '/messages', icon: MessageCircle },
   { label: 'Circles', href: '/circles', icon: Video },
   { label: 'Track', href: '/track', icon: Activity },
-  { label: 'Notifications', href: '#', icon: Bell },
+  { label: 'Notifications', href: '/notifications', icon: Bell },
   { label: 'Settings', href: '/settings', icon: Settings },
 ] as const;
