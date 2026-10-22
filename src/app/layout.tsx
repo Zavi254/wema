@@ -15,9 +15,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Wema',
+  metadataBase: new URL('https://www.wema.health'),
+  title: {
+    default: 'Wema',
+    template: '%s · Wema',
+  },
   description:
     'The only platform combining fertility and pregnancy health tracking with a real peer support community — for women navigating this journey without nearby family or community to lean on.',
+  openGraph: {
+    title: 'Wema',
+    description: 'Real peer support when you need it most.',
+    url: 'https://www.wema.health',
+    siteName: 'Wema',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Wema',
+    description: 'Real peer support when you need it most.',
+  },
 };
 
 export default function RootLayout({
